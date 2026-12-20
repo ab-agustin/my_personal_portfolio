@@ -1,7 +1,12 @@
-
 {% extends "base.html" %}
 
 {% block content %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='stacks.css') }}">
+{% endblock %}
+
+
 <div class="activity-page">
     <h1>Stack Operations</h1>
     <p>A linked-list stack follows Last In, First Out (LIFO).</p>

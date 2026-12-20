@@ -2,6 +2,11 @@
 {% extends "base.html" %}
 
 {% block content %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='infix_postfix.css') }}">
+{% endblock %}
+
 <div class="activity-page infix-page">
 
     <div class="infix-heading">

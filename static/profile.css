@@ -1,0 +1,2975 @@
+/* ==============================
+   PROFILE PAGE - GENERAL
+============================== */
+
+.profile-page {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+/* ==============================
+   TOY STORY TABLET FRAME
+============================== */
+
+.profile-tablet {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #ffffff;
+    border: 4px solid #48b94d;
+    border-radius: 30px;
+    box-shadow:
+        0 8px 0 #196d2e,
+        0 18px 30px rgba(23, 138, 66, 0.18);
+}
+
+.profile-screen {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    border: 3px solid #48b94d;
+    border-radius: 17px;
+    background: #ffffff;
+}
+
+.profile-screen-content {
+    min-height: 500px;
+    padding: 22px;
+    box-sizing: border-box;
+    color: #183653;
+}
+
+/* Tablet status bar */
+
+.tablet-status {
+    min-height: 35px;
+    padding: 0 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #183653;
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 2px solid #48b94d;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.status-icons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.wifi-icon {
+    font-size: 23px;
+    transform: rotate(-25deg);
+}
+
+.battery {
+    width: 23px;
+    height: 12px;
+    padding: 2px;
+    position: relative;
+    border: 1.5px solid #178a42;
+    border-radius: 3px;
+    box-sizing: border-box;
+}
+
+.battery::after {
+    content: "";
+    position: absolute;
+    right: -4px;
+    top: 2px;
+    width: 3px;
+    height: 5px;
+    background: #178a42;
+    border-radius: 0 2px 2px 0;
+}
+
+.battery-level {
+    width: 80%;
+    height: 100%;
+    background: #48b94d;
+    border-radius: 1px;
+}
+
+/* Tablet home button */
+
+.tablet-home-button {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 3px solid #48b94d;
+    border-radius: 50%;
+    background: #f5f5f5;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
+    text-decoration: none;
+}
+
+.tablet-home-button span {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #178a42;
+    border-radius: 5px;
+}
+
+/* ==============================
+   PROFILE VIEWS
+============================== */
+
+.profile-view {
+    display: none;
+    width: 100%;
+    min-height: 450px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.profile-view.active {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==============================
+   PROFILE MENU
+============================== */
+
+.profile-menu {
+    justify-content: space-between;
+    text-align: center;
+}
+
+.profile-menu-heading span,
+.profile-view-heading span {
+    color: #178a42;
+    font-size: clamp(9px, 0.8vw, 12px);
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.profile-menu-heading h1,
+.profile-view-heading h1 {
+    margin: 3px 0;
+    color: #174b80;
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 900;
+}
+
+.profile-menu-heading p {
+    margin: 3px 0 15px;
+    font-size: clamp(10px, 0.8vw, 12px);
+    font-weight: bold;
+}
+
+.profile-menu-content {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 14px;
+    align-items: stretch;
+}
+
+.profile-menu-card {
+    min-width: 0;
+    padding: 12px;
+    border: 2px solid white;
+    border-radius: 12px;
+    color: #183653;
+    background: #ffffff;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, filter 0.2s;
+}
+
+.profile-menu-card:hover,
+.profile-menu-card:focus-visible,
+.profile-menu-card:active {
+    background: #ffffff;
+    transform: translateY(-3px);
+    filter: brightness(1.03);
+}
+
+.about-card,
+.soundtrack-card,
+.movie-card,
+.extras-card,
+.surprise-card {
+    background: #ffffff;
+}
+
+.menu-card-icon {
+    font-size: clamp(25px, 2.5vw, 36px);
+}
+
+.profile-menu-card strong {
+    font-size: clamp(11px, 1vw, 14px);
+    line-height: 1.2;
+}
+
+.profile-menu-card small {
+    font-size: clamp(9px, 0.7vw, 10px);
+    line-height: 1.3;
+}
+
+.menu-card-arrow {
+    margin-top: 5px;
+    font-size: clamp(9px, 0.7vw, 10px);
+    font-weight: 900;
+    color: #178a42;
+}
+
+.profile-feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 10px;
+    min-height: 0;
+}
+
+.profile-menu-footer {
+    margin-top: 12px;
+    font-size: clamp(9px, 0.7vw, 10px);
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #178a42;
+}
+
+/* ==============================
+   FEATURE PAGE HEADINGS
+============================== */
+
+.profile-view-heading {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 7px;
+    border-bottom: 2px dashed #86b5d0;
+}
+
+.profile-view-heading h1 {
+    font-size: clamp(18px, 1.6vw, 22px);
+}
+
+.profile-back-button {
+    flex-shrink: 0;
+    padding: 6px 10px;
+    border: 2px solid white;
+    border-radius: 20px;
+    background: #178a42;
+    color: white;
+    font-size: clamp(10px, 0.8vw, 11px);
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.profile-back-button:hover {
+    background: #106c32;
+}
+
+/* ==============================
+   ABOUT ME - SCRAPBOOK
+============================== */
+
+.about-view {
+    gap: 8px;
+}
+
+.about-scroll-area {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 3px 7px 8px 3px;
+}
+
+.profile-collectible {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 24px;
+    color: #183653;
+    background: #f1f8fc;
+    border-radius: 24px;
+    border: 3px solid white;
+    box-shadow: 0 8px 0 #c5dbe8;
+}
+
+.collect-hero {
+    padding: 22px;
+    background: #c8e9ff;
+    border: 3px solid #183653;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.collect-topline,
+.collect-bottomline {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.collect-topline {
+    padding-bottom: 14px;
+    border-bottom: 2px dashed #86b5d0;
+}
+
+.collect-main {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 28px;
+    align-items: center;
+    padding: 25px 0;
+}
+
+.collect-photo {
+    padding: 10px;
+    background: white;
+    border: 2px solid #183653;
+    border-radius: 12px;
+    box-shadow: 6px 6px 0 #183653;
+}
+
+.collect-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.collect-photo-label {
+    display: block;
+    padding: 10px 2px 2px;
+    text-align: center;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.collect-badge {
+    display: inline-block;
+    background: #ffdf7e;
+    border: 2px solid #183653;
+    border-radius: 5px;
+    padding: 7px 10px;
+    font-size: 11px;
+    font-weight: 900;
+    transform: rotate(-2deg);
+}
+
+.collect-intro h1 {
+    font-size: clamp(25px, 4vw, 38px);
+    line-height: 1.12;
+    margin: 18px 0 12px;
+}
+
+.collect-intro h3 {
+    color: #178a42;
+}
+
+.collect-intro p {
+    line-height: 1.7;
+}
+
+.collect-bottomline {
+    padding-top: 14px;
+    border-top: 2px dashed #86b5d0;
+}
+
+.collect-section {
+    margin-top: 28px;
+}
+
+.collect-section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.collect-section-title h2 {
+    flex: 1;
+    margin: 0;
+}
+
+.collect-number {
+    color: #178a42;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.collect-icon {
+    font-size: 27px;
+}
+
+.collect-school-grid,
+.collect-card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.collect-school {
+    padding: 20px;
+    background: white;
+    border: 2px solid #183653;
+    border-radius: 12px;
+    box-shadow: 4px 4px 0 #b9d4e3;
+}
+
+.collect-school-label {
+    display: inline-block;
+    padding: 5px 8px;
+    background: #c8edbd;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.collect-school h3 {
+    font-size: 17px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
+
+.collect-school p {
+    margin: 0 0 8px;
+}
+
+.collect-school small {
+    color: #657b89;
+}
+
+.collect-card-grid {
+    margin-top: 25px;
+}
+
+.collect-mini {
+    padding: 22px;
+    border: 2px solid #183653;
+    border-radius: 14px;
+    box-shadow: 4px 4px 0 #b9d4e3;
+}
+
+.collect-skills {
+    background: #d8f1d0;
+}
+
+.collect-hobbies {
+    background: #fff0bd;
+}
+
+.collect-mini h2 {
+    margin: 10px 0;
+}
+
+.collect-mini p {
+    line-height: 1.6;
+}
+
+.collect-stickers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.collect-stickers span {
+    padding: 7px 10px;
+    background: white;
+    border: 1px solid #183653;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.collect-achievements {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 28px;
+    padding: 22px;
+    background: white;
+    border: 2px solid #183653;
+    border-radius: 14px;
+    box-shadow: 4px 4px 0 #b9d4e3;
+}
+
+.collect-achievement-star {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: #ffdf7e;
+    border: 2px solid #183653;
+    font-size: 35px;
+    color: #9c6b00;
+}
+
+.collect-achievements h2 {
+    margin: 6px 0;
+}
+
+.collect-achievements p {
+    margin-bottom: 0;
+    line-height: 1.5;
+}
+
+.collect-seal {
+    margin-left: auto;
+    flex-shrink: 0;
+    padding: 9px;
+    border: 2px dashed #178a42;
+    color: #178a42;
+    font-size: 10px;
+    font-weight: 900;
+    transform: rotate(5deg);
+}
+
+/* ==============================
+   OTHER FEATURE VIEWS
+============================== */
+
+.feature-view {
+    gap: 8px;
+}
+
+.feature-content,
+.surprise-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 10px;
+    text-align: center;
+}
+
+.feature-content h2,
+.surprise-content h2 {
+    margin: 5px 0;
+    color: #174b80;
+    font-size: clamp(18px, 1.5vw, 21px);
+}
+
+.feature-content > p,
+.surprise-content > p {
+    margin: 5px auto 12px;
+    max-width: 90%;
+    font-size: clamp(11px, 0.9vw, 13px);
+    line-height: 1.5;
+}
+
+.feature-placeholder {
+    margin: 12px auto;
+    padding: 15px;
+    max-width: 85%;
+    background: white;
+    border: 2px dashed #86b5d0;
+    border-radius: 12px;
+}
+
+.feature-placeholder > span {
+    display: block;
+    font-size: 25px;
+}
+
+.feature-placeholder strong {
+    display: block;
+    margin: 5px 0;
+    font-size: clamp(12px, 1vw, 14px);
+}
+
+.feature-placeholder p {
+    margin: 5px 0;
+    font-size: clamp(10px, 0.8vw, 11px);
+}
+
+/* ==============================
+   MY SOUNDTRACK
+============================== */
+
+.soundtrack-content {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.15fr);
+    gap: 24px;
+    align-items: stretch;
+    text-align: center;
+}
+
+.soundtrack-record-side {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+}
+
+.vinyl-record {
+    width: clamp(180px, 22vw, 270px);
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    margin: 10px auto 22px;
+    padding: 5%;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: #101c35;
+    border: 5px solid #263b60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 18px rgba(23, 54, 93, 0.2);
+    animation: vinyl-spin 8s linear infinite;
+}
+
+.vinyl-grooves {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: repeating-radial-gradient(
+        circle,
+        #101c35 0,
+        #101c35 5px,
+        #35445f 6px,
+        #101c35 7px
+    );
+    border: 1px solid #526078;
+}
+
+.vinyl-label {
+    width: 30%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #e9c94a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #f6df83;
+    color: #17365d;
+    position: relative;
+}
+
+.vinyl-label span {
+    font-size: clamp(20px, 2vw, 30px);
+    font-weight: bold;
+}
+
+.soundtrack-record-side h2 {
+    margin: 5px 0;
+    color: #174b80;
+    font-size: clamp(17px, 1.5vw, 21px);
+}
+
+.soundtrack-record-side p {
+    max-width: 300px;
+    margin: 7px auto;
+    font-size: clamp(11px, 0.9vw, 13px);
+    line-height: 1.6;
+}
+
+/* Playlist and lyrics are stacked vertically */
+
+.soundtrack-right-side {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.soundtrack-player,
+.soundtrack-lyrics {
+    min-width: 0;
+    padding: 12px;
+    background: #ffffff;
+    border: 2px solid #d5e6ef;
+    border-radius: 14px;
+    box-shadow: 0 4px 10px rgba(23, 54, 93, 0.08);
+}
+
+.soundtrack-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: #183653;
+}
+
+.soundtrack-panel-heading > span {
+    font-size: 23px;
+}
+
+.soundtrack-panel-heading strong,
+.soundtrack-panel-heading small {
+    display: block;
+}
+
+.soundtrack-panel-heading strong {
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.soundtrack-panel-heading small {
+    margin-top: 3px;
+    color: #657b89;
+    font-size: 10px;
+}
+
+/* Spotify player */
+
+#spotify-player {
+    width: 100%;
+    min-height: 300px;
+}
+
+#spotify-player iframe {
+    display: block;
+    width: 100%;
+    height: 300px;
+    border: 0;
+    border-radius: 12px;
+}
+
+/* Lyrics panel */
+
+.soundtrack-lyrics {
+    display: flex;
+    flex-direction: column;
+}
+
+.now-playing {
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    background: #eaf5ed;
+    border-left: 4px solid #48b94d;
+    border-radius: 8px;
+}
+
+.now-playing span,
+.now-playing strong,
+.now-playing small {
+    display: block;
+}
+
+.now-playing span {
+    margin-bottom: 4px;
+    color: #178a42;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.now-playing strong {
+    color: #174b80;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.now-playing small {
+    margin-top: 3px;
+    color: #657b89;
+    font-size: 10px;
+}
+
+.lyrics-placeholder {
+    flex: 1;
+    min-height: 120px;
+    max-height: 230px;
+    padding: 12px;
+    display: block;
+    overflow-y: auto;
+    text-align: center;
+    background: #f5f9fc;
+    border-radius: 9px;
+    color: #657b89;
+}
+
+.lyrics-placeholder .lyrics-status {
+    margin: 20px auto;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.lyrics-text {
+    color: #183653;
+    text-align: center;
+    padding: 5px;
+}
+
+.lyrics-text p {
+    margin: 0 0 10px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.lyrics-source {
+    display: block;
+    margin-top: 12px;
+    color: #8a9ba7;
+    font-size: 9px;
+    text-align: center;
+}
+
+/* Lyrics scrollbar */
+
+.lyrics-placeholder::-webkit-scrollbar {
+    width: 5px;
+}
+
+.lyrics-placeholder::-webkit-scrollbar-thumb {
+    background: #b5d5c0;
+    border-radius: 10px;
+}
+
+.lyrics-placeholder::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+@keyframes vinyl-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vinyl-record {
+        animation: none;
+    }
+}
+
+/* ==============================
+   MOVIE AND EXTRAS
+============================== */
+
+.movie-reel,
+.extras-decor {
+    margin: 8px auto;
+    font-size: clamp(30px, 3vw, 42px);
+}
+
+/* ==============================
+   SURPRISE ME
+============================== */
+
+.surprise-envelope {
+    margin: 2px auto;
+    font-size: clamp(35px, 4vw, 50px);
+}
+
+.mood-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    max-width: 90%;
+    margin: 10px auto;
+}
+
+.mood-options button {
+    min-width: 0;
+    padding: 7px 3px;
+    border: 2px solid white;
+    border-radius: 9px;
+    background: #ffe7ad;
+    color: #183653;
+    font-size: clamp(10px, 0.8vw, 11px);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.mood-options button:hover {
+    background: #ffdf7e;
+    transform: translateY(-2px);
+}
+
+.surprise-message {
+    display: none;
+    max-width: 85%;
+    margin: 10px auto;
+    padding: 12px;
+    background: white;
+    border: 2px dashed #e85c54;
+    border-radius: 12px;
+}
+
+.surprise-message.revealed {
+    display: block;
+    animation: surpriseReveal 0.5s ease;
+}
+
+.surprise-message span {
+    display: block;
+    font-size: 25px;
+}
+
+.surprise-message strong {
+    display: block;
+    margin: 5px 0;
+    font-size: clamp(11px, 0.9vw, 12px);
+}
+
+.surprise-message p {
+    margin: 5px 0;
+    font-size: clamp(11px, 0.9vw, 12px);
+    line-height: 1.5;
+}
+
+.surprise-message small {
+    color: #178a42;
+    font-size: clamp(9px, 0.75vw, 10px);
+    font-weight: bold;
+}
+
+@keyframes surpriseReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ==============================
+   ABOUT ME - SEPARATE PORTRAIT VIEW
+============================== */
+
+.about-portrait {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: auto;
+    overflow-x: hidden;
+    width: 100%;
+    max-width: none;
+    padding: 25px 40px;
+    box-sizing: border-box;
+    background: #ffffff;
+}
+
+.about-portrait.active {
+    display: flex;
+}
+
+.about-portrait .profile-view-heading {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 1200px;
+    margin-bottom: 15px;
+}
+
+.about-portrait .about-scroll-area {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: none;
+    overflow: visible;
+    padding: 0;
+}
+
+.about-portrait .profile-collectible {
+    width: 100%;
+    max-width: 1200px;
+    min-width: 0;
+    margin: 25px auto;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+.about-portrait .collect-main {
+    grid-template-columns: minmax(250px, 350px) minmax(0, 1fr);
+    gap: 35px;
+}
+
+.about-portrait .collect-photo {
+    width: 100%;
+    max-width: 350px;
+}
+
+body.about-open {
+    overflow: hidden;
+}
+
+/* ==============================
+   RESPONSIVE PROFILE PAGE
+============================== */
+
+@media (max-width: 1000px) {
+
+    .profile-page {
+        padding: 10px;
+    }
+
+    .profile-screen-content {
+        padding: 16px;
+    }
+
+    .profile-menu-content {
+        gap: 10px;
+    }
+
+    .soundtrack-content {
+        gap: 14px;
+    }
+
+    #spotify-player iframe {
+        height: 230px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .profile-collectible {
+        margin: 20px 12px;
+        padding: 14px;
+    }
+
+    .collect-main {
+        grid-template-columns: 1fr;
+    }
+
+    .collect-photo {
+        max-width: 240px;
+        margin: auto;
+    }
+
+    .collect-school-grid,
+    .collect-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .collect-achievements {
+        flex-wrap: wrap;
+    }
+
+    .collect-seal {
+        margin-left: 0;
+    }
+
+    .about-portrait {
+        padding: 15px;
+    }
+
+    .about-portrait .profile-collectible {
+        padding: 15px;
+    }
+
+    .about-portrait .collect-main {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .about-portrait .collect-photo {
+        max-width: 220px;
+        margin: auto;
+    }
+
+    .soundtrack-content {
+        grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.2fr);
+        gap: 10px;
+    }
+
+    .vinyl-record {
+        width: clamp(140px, 24vw, 190px);
+    }
+
+    .soundtrack-player,
+    .soundtrack-lyrics {
+        padding: 9px;
+    }
+
+    #spotify-player iframe {
+        height: 210px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .profile-page {
+        margin: 15px auto;
+        padding: 6px;
+    }
+
+    .profile-tablet {
+        gap: 6px;
+        padding: 6px;
+        border-radius: 22px;
+    }
+
+    .profile-screen {
+        border-radius: 12px;
+    }
+
+    .tablet-status {
+        min-height: 30px;
+        padding: 0 9px;
+        font-size: 8px;
+    }
+
+    .status-icons {
+        gap: 7px;
+    }
+
+    .profile-screen-content {
+        padding: 12px 9px;
+        min-height: 450px;
+    }
+
+    .profile-view {
+        min-height: 400px;
+    }
+
+    .profile-menu-content {
+        gap: 4px;
+    }
+
+    .profile-feature-grid {
+        gap: 4px;
+    }
+
+    .profile-menu-card {
+        padding: 4px 2px;
+        border-width: 1px;
+        border-radius: 5px;
+        gap: 2px;
+    }
+
+    .profile-menu-heading p {
+        margin-bottom: 5px;
+    }
+
+    .profile-menu-footer {
+        margin-top: 4px;
+    }
+
+    .profile-view-heading {
+        padding-bottom: 4px;
+    }
+
+    .profile-back-button {
+        padding: 4px 6px;
+        border-width: 1px;
+    }
+
+    .about-portrait {
+        padding: 15px 10px;
+    }
+
+    .about-portrait .profile-view-heading,
+    .about-portrait .about-scroll-area {
+        max-width: 100%;
+    }
+
+    .about-portrait .collect-main {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .about-portrait .collect-photo {
+        max-width: 180px;
+        margin: auto;
+    }
+
+    .about-portrait .profile-collectible {
+        padding: 15px;
+    }
+
+    .about-scroll-area .profile-collectible {
+        padding: 7px;
+    }
+
+    .about-scroll-area .collect-main {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .about-scroll-area .collect-photo {
+        max-width: 100px;
+        margin: auto;
+    }
+
+    .about-scroll-area .collect-intro h1 {
+        font-size: 14px;
+    }
+
+    .about-scroll-area .collect-achievements {
+        gap: 8px;
+    }
+
+    .mood-options {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 4px;
+    }
+
+    .mood-options button {
+        padding: 5px 2px;
+        border-width: 1px;
+    }
+
+    .tablet-home-button {
+        flex: 0 0 28px;
+        width: 28px;
+        height: 28px;
+        border-width: 2px;
+    }
+
+    .tablet-home-button span {
+        width: 12px;
+        height: 12px;
+        border-width: 1px;
+    }
+
+    .lyrics-placeholder {
+        max-height: 180px;
+        padding: 8px;
+    }
+
+    .lyrics-text p {
+        font-size: 11px;
+    }
+
+    .now-playing {
+        padding: 8px;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .soundtrack-content {
+        grid-template-columns: 1fr;
+    }
+
+    .soundtrack-record-side {
+        padding: 5px;
+    }
+
+    .vinyl-record {
+        width: 150px;
+        margin: 8px auto 12px;
+    }
+
+    .soundtrack-right-side {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #spotify-player iframe {
+        height: 220px;
+    }
+}
+
+
+
+/* ==============================
+   AUTOMATIC LYRICS SCROLLING
+============================== */
+
+.lyrics-placeholder {
+    position: relative;
+    overflow: hidden;
+    min-height: 120px;
+    max-height: 230px;
+    outline: none;
+}
+
+.lyrics-text {
+    position: relative;
+    padding: 5px;
+    text-align: center;
+    transform: translateY(0);
+    animation: lyrics-scroll var(--lyrics-duration, 35s) linear infinite;
+    will-change: transform;
+}
+
+/* Keep paragraphs readable */
+.lyrics-text p {
+    margin: 0 0 12px;
+    color: #183653;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Pause scrolling when hovered or focused */
+.lyrics-placeholder:hover .lyrics-text,
+.lyrics-placeholder:focus-within .lyrics-text {
+    animation-play-state: paused;
+}
+
+/* Do not scroll when lyrics fit inside the panel */
+.lyrics-placeholder:not(.lyrics-overflow) .lyrics-text {
+    animation: none;
+    transform: none;
+}
+
+/* Smooth upward scrolling */
+@keyframes lyrics-scroll {
+    from {
+        transform: translateY(100%);
+    }
+
+    to {
+        transform: translateY(-100%);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .lyrics-text {
+        animation: none !important;
+        transform: none !important;
+    }
+}
+
+/* =====================================
+   SPOTIFY WEB PLAYBACK PLAYER
+===================================== */
+
+.spotify-sdk-player {
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.75);
+    margin-bottom: 12px;
+}
+
+.spotify-player-status {
+    font-size: 11px;
+    color: #31516c;
+    margin-bottom: 10px;
+}
+
+.spotify-controls {
+    display: flex;
+    justify-content: center;
+}
+
+.spotify-controls button {
+    border: none;
+    border-radius: 20px;
+    padding: 9px 22px;
+    background: #1db954;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.spotify-controls button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.spotify-playlist-list {
+    margin-top: 12px;
+}
+
+.playlist-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 11px;
+    color: #31516c;
+}
+
+.spotify-track {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 5px;
+    border: 1px solid rgba(49, 81, 108, 0.12);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.75);
+    color: #183653;
+    text-align: left;
+    cursor: pointer;
+}
+
+.spotify-track:hover,
+.spotify-track.selected {
+    background: rgba(29, 185, 84, 0.13);
+    border-color: #1db954;
+}
+
+.spotify-track-image {
+    width: 38px;
+    height: 38px;
+    object-fit: cover;
+    border-radius: 5px;
+    flex-shrink: 0;
+}
+
+.spotify-track-details {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.spotify-track-details strong {
+    font-size: 11px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.spotify-track-details small {
+    font-size: 10px;
+    opacity: 0.75;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.spotify-track-number {
+    font-size: 10px;
+    opacity: 0.7;
+}
+
+/* =====================================
+   LYRICS SCROLLING
+===================================== */
+
+.lyrics-placeholder {
+    position: relative;
+    overflow: hidden;
+    min-height: 120px;
+    max-height: 230px;
+}
+
+.lyrics-text {
+    position: relative;
+    padding: 5px;
+    text-align: center;
+    transform: translateY(0);
+}
+
+.lyrics-text p {
+    margin: 0 0 12px;
+    color: #183653;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.lyrics-placeholder.lyrics-overflow .lyrics-text {
+    animation: lyrics-scroll var(--lyrics-duration, 35s) linear infinite;
+    will-change: transform;
+}
+
+.lyrics-placeholder:hover .lyrics-text,
+.lyrics-placeholder:focus-within .lyrics-text {
+    animation-play-state: paused;
+}
+
+.lyrics-placeholder:not(.lyrics-overflow) .lyrics-text {
+    animation: none;
+    transform: none;
+}
+
+.lyrics-source {
+    display: block;
+    text-align: center;
+    font-size: 10px;
+    opacity: 0.65;
+    padding: 8px;
+}
+
+@keyframes lyrics-scroll {
+    from {
+        transform: translateY(100%);
+    }
+
+    to {
+        transform: translateY(-100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lyrics-placeholder .lyrics-text {
+        animation: none !important;
+        transform: none !important;
+    }
+}
+
+
+/* =========================================
+   SOUNDTRACK - VINYL-FIRST PLAYER LAYOUT
+========================================= */
+
+.soundtrack-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+    overflow: hidden;
+    text-align: left;
+    padding: 8px 10px 4px;
+}
+
+.soundtrack-main {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(260px, 1.15fr) minmax(220px, 0.85fr);
+    gap: clamp(16px, 2.5vw, 30px);
+    align-items: stretch;
+}
+
+.soundtrack-record-side {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 8px;
+    text-align: center;
+}
+
+.soundtrack-record-side .vinyl-record {
+    width: min(100%, clamp(230px, 31vw, 390px));
+    margin: 0 auto 14px;
+}
+
+.soundtrack-record-side h2 {
+    margin: 4px 0;
+    font-size: clamp(15px, 1.35vw, 20px);
+}
+
+.soundtrack-record-side p {
+    max-width: 340px;
+    margin: 4px auto;
+    font-size: 11px;
+}
+
+.soundtrack-lyrics {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    background: #f8fbfd;
+    border: 2px solid #d5e6ef;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(23, 54, 93, 0.07);
+    text-align: left;
+}
+
+.soundtrack-lyrics .soundtrack-panel-heading {
+    flex: 0 0 auto;
+}
+
+.soundtrack-lyrics .now-playing {
+    flex: 0 0 auto;
+    margin-bottom: 10px;
+}
+
+.lyrics-placeholder {
+    flex: 1 1 auto;
+    min-height: 110px;
+    max-height: none;
+    overflow: hidden;
+    padding: 12px;
+    background: #edf5f9;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.lyrics-text {
+    padding: 5px 8px;
+}
+
+.lyrics-text p {
+    margin: 0 0 13px;
+    font-size: clamp(12px, 1vw, 14px);
+    line-height: 1.85;
+}
+
+.lyrics-placeholder.lyrics-overflow .lyrics-text {
+    animation: lyrics-scroll var(--lyrics-duration, 35s) linear infinite;
+}
+
+.lyrics-placeholder:hover .lyrics-text,
+.lyrics-placeholder:focus-within .lyrics-text {
+    animation-play-state: paused;
+}
+
+.soundtrack-bottom-bar {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 18px;
+    padding: 9px 12px;
+    background: #f1f8fc;
+    border: 2px solid #d5e6ef;
+    border-radius: 13px;
+}
+
+.song-selector,
+.playback-controls {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.selector-label {
+    color: #178a42;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+}
+
+.song-selector-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.selected-song-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.selected-song-info strong,
+.selected-song-info small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.selected-song-info strong {
+    color: #174b80;
+    font-size: 12px;
+}
+
+.selected-song-info small {
+    color: #657b89;
+    font-size: 10px;
+}
+
+.arrow-button,
+.transport-button,
+.play-button {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    border: 0;
+    cursor: pointer;
+    transition: transform 0.18s, background 0.18s;
+}
+
+.arrow-button {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    color: #174b80;
+    background: #dcecf5;
+    font-size: 23px;
+    line-height: 1;
+}
+
+.arrow-button:hover:not(:disabled),
+.transport-button:hover:not(:disabled) {
+    background: #c8e9d0;
+    transform: scale(1.06);
+}
+
+.playback-controls {
+    align-items: flex-end;
+}
+
+.playback-buttons {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.transport-button {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    color: #174b80;
+    background: transparent;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.play-button {
+    width: 42px;
+    height: 42px;
+    padding-left: 3px;
+    border-radius: 50%;
+    color: white;
+    background: #178a42;
+    box-shadow: 0 3px 0 #106c32;
+    font-size: 17px;
+}
+
+.play-button:hover:not(:disabled) {
+    background: #106c32;
+    transform: scale(1.06);
+}
+
+.arrow-button:disabled,
+.transport-button:disabled,
+.play-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.spotify-player-status {
+    flex: 0 0 auto;
+    margin: 0;
+    color: #657b89;
+    font-size: 9px;
+    text-align: right;
+}
+
+@media (max-width: 700px) {
+    .soundtrack-content {
+        overflow-y: auto;
+    }
+
+    .soundtrack-main {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .soundtrack-record-side .vinyl-record {
+        width: min(100%, 230px);
+    }
+
+    .soundtrack-record-side p {
+        display: none;
+    }
+
+    .soundtrack-lyrics {
+        padding: 9px;
+    }
+
+    .soundtrack-bottom-bar {
+        gap: 8px;
+        padding: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .soundtrack-main {
+        grid-template-columns: 1fr;
+    }
+
+    .soundtrack-record-side .vinyl-record {
+        width: min(65vw, 220px);
+    }
+
+    .soundtrack-record-side h2 {
+        font-size: 14px;
+    }
+
+    .soundtrack-lyrics {
+        min-height: 210px;
+    }
+
+    .soundtrack-bottom-bar {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .selected-song-info strong {
+        max-width: 145px;
+    }
+
+    .playback-buttons {
+        gap: 3px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lyrics-placeholder.lyrics-overflow .lyrics-text {
+        animation: none !important;
+    }
+}
+
+
+/* =========================================
+   SOUNDTRACK PLAYER - COMPACT LYRICS + CLEAN CONTROLS
+   Overrides the earlier soundtrack rules so the
+   lyrics never determine the height of the page.
+========================================= */
+.soundtrack-content {
+    display: flex !important;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.soundtrack-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: clamp(14px, 2.5vw, 28px);
+    height: clamp(330px, 52vh, 470px);
+    min-height: 0;
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.soundtrack-record-side,
+.soundtrack-lyrics {
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.soundtrack-lyrics {
+    overflow: hidden;
+}
+
+.lyrics-placeholder {
+    position: relative;
+    display: block;
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: none;
+    height: auto;
+    overflow: hidden;
+    padding: 14px 12px;
+    box-sizing: border-box;
+    overscroll-behavior: contain;
+}
+
+.lyrics-text {
+    position: relative;
+    padding: 5px 8px;
+    will-change: transform;
+    animation: none;
+}
+
+.lyrics-text p {
+    margin: 0 0 15px;
+    line-height: 1.85;
+}
+
+.lyrics-placeholder.lyrics-overflow .lyrics-text {
+    animation: gentle-lyrics-scroll var(--lyrics-duration, 90s) linear 2s infinite alternate;
+}
+
+.lyrics-placeholder:hover .lyrics-text,
+.lyrics-placeholder:focus-within .lyrics-text {
+    animation-play-state: paused;
+}
+
+@keyframes gentle-lyrics-scroll {
+    from { transform: translateY(0); }
+    to { transform: translateY(var(--lyrics-offset, 0px)); }
+}
+
+.soundtrack-bottom-bar {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+    padding: 10px 14px;
+}
+
+.song-selector-controls,
+.playback-buttons {
+    display: flex;
+    align-items: center;
+}
+
+.song-selector-controls { gap: 10px; }
+.playback-controls { align-items: center; }
+.playback-buttons { gap: 12px; }
+
+.arrow-button,
+.transport-button,
+.play-button {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    border: 0;
+}
+
+.arrow-button {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    border-radius: 50%;
+    font-size: 21px;
+    font-family: Arial, sans-serif;
+}
+
+.transport-button {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 17px;
+    color: #173b2a;
+}
+
+.play-button {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    padding: 0 !important;
+    font-size: 18px;
+    line-height: 1;
+    box-shadow: 0 2px 0 #106c32;
+}
+
+.play-button:hover:not(:disabled),
+.transport-button:hover:not(:disabled),
+.arrow-button:hover:not(:disabled) {
+    transform: scale(1.04);
+}
+
+.spotify-player-status { margin-top: 0; }
+
+@media (max-width: 700px) {
+    .soundtrack-content { overflow-y: auto; }
+    .soundtrack-main {
+        height: auto;
+        min-height: 0;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        gap: 10px;
+    }
+    .soundtrack-record-side .vinyl-record { width: min(100%, 190px); }
+    .soundtrack-lyrics { min-height: 300px; }
+    .lyrics-placeholder { min-height: 170px; }
+    .soundtrack-bottom-bar { gap: 10px; padding: 9px; }
+    .playback-buttons { gap: 5px; }
+}
+
+@media (max-width: 480px) {
+    .soundtrack-main {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+    .soundtrack-record-side { height: auto; padding: 8px 4px; }
+    .soundtrack-record-side .vinyl-record { width: min(48vw, 170px); margin-bottom: 8px; }
+    .soundtrack-record-side p { display: none; }
+    .soundtrack-lyrics { height: 290px; min-height: 290px; }
+    .lyrics-placeholder { min-height: 0; }
+    .soundtrack-bottom-bar { grid-template-columns: minmax(0, 1fr) auto; }
+    .selected-song-info strong { max-width: 125px; }
+    .transport-button { width: 27px; min-width: 27px; }
+    .play-button { width: 40px; min-width: 40px; height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lyrics-placeholder.lyrics-overflow .lyrics-text { animation: none !important; }
+}
+
+
+/* -----------------------------------------
+   SCROLLABLE SPOTIFY-STYLE SONG PICKER
+----------------------------------------- */
+.song-picker-wrap { position: relative; width: min(100%, 330px); min-width: 0; }
+.song-picker-toggle {
+    width: 100%; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 9px 11px; border: 1px solid #d7e6ee; border-radius: 10px; background: #f7fbfd;
+    color: #173b2a; text-align: left; cursor: pointer; box-sizing: border-box;
+    transition: background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.song-picker-toggle:hover:not(:disabled), .song-picker-toggle[aria-expanded="true"] {
+    background: #fff; border-color: #1b9b50; box-shadow: 0 2px 8px rgba(22, 125, 65, .10);
+}
+.song-picker-toggle:disabled { opacity: .65; cursor: wait; }
+.song-picker-toggle .selected-song-info { display: flex; flex-direction: column; min-width: 0; gap: 3px; }
+.song-picker-toggle .selected-song-info strong, .song-picker-toggle .selected-song-info small {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block;
+}
+.picker-chevron { flex: 0 0 auto; font-size: 21px; line-height: 1; color: #168846; transition: transform .18s ease; }
+.song-picker-toggle[aria-expanded="true"] .picker-chevron { transform: rotate(180deg); }
+.song-picker-menu {
+    position: absolute; z-index: 50; left: 0; bottom: calc(100% + 9px); width: min(320px, calc(100vw - 48px));
+    max-height: 250px; display: flex; flex-direction: column; overflow: hidden;
+    border: 1px solid #d7e6ee; border-radius: 12px; background: #fff;
+    box-shadow: 0 12px 30px rgba(24, 55, 75, .18);
+}
+.song-picker-menu[hidden] { display: none; }
+.song-picker-menu-heading { flex: 0 0 auto; padding: 10px 12px 8px; color: #7b929e; font-size: 9px; font-weight: 800; letter-spacing: .12em; border-bottom: 1px solid #edf2f5; }
+.song-picker-list { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px; scrollbar-width: thin; scrollbar-color: #b9d7c5 transparent; }
+.song-picker-option {
+    width: 100%; display: grid; grid-template-columns: 25px minmax(0, 1fr) 18px; align-items: center; gap: 8px;
+    padding: 8px; border: 0; border-radius: 7px; background: transparent; color: #244357; text-align: left; cursor: pointer;
+}
+.song-picker-option:hover { background: #f1f8f4; }
+.song-picker-option.selected { background: #eaf6ee; color: #137a3d; }
+.song-picker-number { color: #91a4ad; font-size: 10px; font-variant-numeric: tabular-nums; }
+.song-picker-option-details { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+.song-picker-option-details strong, .song-picker-option-details small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.song-picker-option-details strong { font-size: 11px; font-weight: 700; }
+.song-picker-option-details small { color: #8296a0; font-size: 9px; }
+.song-picker-playing-mark { color: #159447; font-size: 15px; text-align: center; }
+.song-picker-empty { margin: 0; padding: 14px; color: #8296a0; font-size: 11px; }
+@media (max-width: 480px) {
+    .song-picker-wrap { width: 100%; }
+    .song-picker-menu { width: min(300px, calc(100vw - 60px)); max-height: 220px; }
+}
+
+/* =========================================
+   PROFILE MENU - THREE EVENLY SPACED CARDS
+   Keeps the original soundtrack/player styles intact.
+========================================= */
+.profile-menu-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 16px;
+}
+
+.profile-feature-grid {
+    display: contents;
+}
+
+.profile-menu-content > .profile-menu-card,
+.profile-feature-grid > .profile-menu-card {
+    width: 100%;
+    min-width: 0;
+    min-height: 190px;
+    box-sizing: border-box;
+}
+
+.profile-menu-footer {
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .profile-menu-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .profile-menu-content > .profile-menu-card,
+    .profile-feature-grid > .profile-menu-card {
+        min-height: 145px;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-menu-content {
+        grid-template-columns: 1fr;
+    }
+    .profile-menu-content > .profile-menu-card,
+    .profile-feature-grid > .profile-menu-card {
+        min-height: 105px;
+    }
+}
+
+/* =========================================
+   FINAL FIX: VINYL SIZE + SPOTIFY LOGIN BUTTON
+   These rules intentionally override earlier duplicates.
+========================================= */
+.soundtrack-main {
+    align-items: center !important;
+    overflow: visible;
+}
+
+.soundtrack-record-side {
+    justify-content: center !important;
+    align-items: center !important;
+    min-width: 0;
+    min-height: 0;
+    padding: 12px !important;
+    overflow: visible !important;
+    box-sizing: border-box;
+}
+
+.soundtrack-record-side .vinyl-record {
+    width: clamp(180px, 23vw, 285px) !important;
+    max-width: min(100%, 285px) !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+    flex: 0 1 auto !important;
+    margin: 8px auto 14px !important;
+    box-sizing: border-box;
+}
+
+.soundtrack-record-side h2 {
+    margin: 6px 0 4px !important;
+    text-align: center;
+}
+
+.soundtrack-record-side p {
+    max-width: 320px;
+    margin: 4px auto !important;
+    text-align: center;
+}
+
+.spotify-login-button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 8px auto 4px !important;
+    padding: 11px 20px !important;
+    border: 1px solid #168b43 !important;
+    border-radius: 999px !important;
+    background: #1db954 !important;
+    color: #ffffff !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none !important;
+    box-shadow: 0 3px 0 #117337, 0 5px 12px rgba(20, 120, 55, 0.16);
+    transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+    box-sizing: border-box;
+}
+
+.spotify-login-button:hover {
+    background: #169c46 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 #117337, 0 8px 15px rgba(20, 120, 55, 0.2);
+}
+
+.spotify-login-button:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 #117337;
+}
+
+@media (max-width: 700px) {
+    .soundtrack-record-side .vinyl-record {
+        width: min(100%, 230px) !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .soundtrack-record-side .vinyl-record {
+        width: min(58vw, 190px) !important;
+    }
+    .spotify-login-button {
+        width: 100%;
+        max-width: 290px;
+    }
+}
+
+/* PROFILE MENU - THEME AWARE */
+#profile-menu {
+    background-image: none;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border-radius: 12px;
+}
+
+/* PROFILE MENU CARD IMAGES */
+.profile-card-image {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 12px;
+    transition: transform 0.25s ease;
+}
+
+.profile-menu-card:hover .profile-card-image {
+    transform: translateY(-5px);
+}
+
+/* RESPONSIVE IMAGE SIZE */
+@media (max-width: 600px) {
+    .profile-card-image {
+        width: 95px;
+        height: 95px;
+    }
+}
+
+/* FULL IMAGE PROFILE CARDS */
+.profile-menu-card {
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 420px;
+    border-radius: 18px;
+    border: none;
+    cursor: pointer;
+    isolation: isolate;
+}
+
+/* Individual card backgrounds */
+.about-card {
+    background-image: url("/static/images/about-card.png");
+}
+
+.soundtrack-card {
+    background-image: url("/static/images/soundtrack-card.png");
+}
+
+.surprise-card {
+    background-image: url("/static/images/surprise-card.png");
+}
+
+/* Dark overlay for readable text */
+.profile-menu-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.70),
+        rgba(0, 0, 0, 0.05) 75%
+    );
+    z-index: -1;
+    transition: background 0.3s ease;
+}
+
+/* Text placement */
+.card-overlay {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: center;
+
+    width: 100%;
+    height: 100%;
+    padding: 30px 20px;
+    color: white;
+}
+
+.card-overlay strong {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.card-overlay small {
+    font-size: 14px;
+}
+
+.card-overlay .menu-card-arrow {
+    margin-top: 15px;
+    color: white;
+}
+
+/* Hover effect */
+.profile-menu-card:hover {
+    transform: translateY(-5px);
+    transition: transform 0.3s ease;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .profile-menu-card {
+        min-height: 300px;
+    }
+}
+
+
+/* =========================================
+   ABOUT ME - ORIGINAL SCRAPBOOK SIZING
+   Portrait tablet with internal scrolling
+========================================= */
+
+#about-view.about-portrait {
+    position: relative !important;
+    inset: auto !important;
+    z-index: auto !important;
+
+    display: none;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    height: 650px;
+    min-height: 0;
+    max-width: none;
+
+    padding: 25px 30px;
+    box-sizing: border-box;
+
+    background: #ffffff;
+    overflow: hidden;
+}
+
+#about-view.about-portrait.active {
+    display: flex;
+}
+
+/* Heading stays visible */
+#about-view .profile-view-heading {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 15px;
+}
+
+/* Scrollable area */
+#about-view .about-scroll-area {
+    flex: 1 1 0;
+    min-height: 0;
+    height: 0;
+
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+
+    padding: 0 8px 15px;
+    box-sizing: border-box;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+}
+
+/* ORIGINAL DESIGN SIZING */
+#about-view .profile-collectible {
+    width: 100%;
+    max-width: 1200px;
+    min-width: 0;
+
+    margin: 25px auto;
+    padding: 30px;
+
+    box-sizing: border-box;
+}
+
+/* Original photo and introduction proportions */
+#about-view .collect-main {
+    display: grid;
+    grid-template-columns: minmax(250px, 350px) minmax(0, 1fr);
+    gap: 35px;
+    align-items: center;
+    padding: 25px 0;
+}
+
+#about-view .collect-photo {
+    width: 100%;
+    max-width: 350px;
+    margin: auto;
+}
+
+/* Original introduction sizing */
+#about-view .collect-intro h1 {
+    font-size: clamp(25px, 4vw, 38px);
+    line-height: 1.12;
+    margin: 18px 0 12px;
+}
+
+#about-view .collect-intro h3 {
+    font-size: 18px;
+}
+
+#about-view .collect-intro p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Original section spacing */
+#about-view .collect-section {
+    margin-top: 28px;
+}
+
+#about-view .collect-school-grid,
+#about-view .collect-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+#about-view .collect-card-grid {
+    margin-top: 25px;
+}
+
+#about-view .collect-school {
+    padding: 20px;
+}
+
+#about-view .collect-mini {
+    padding: 22px;
+}
+
+#about-view .collect-achievements {
+    margin-top: 28px;
+    padding: 22px;
+}
+
+/* Scrollbar */
+#about-view .about-scroll-area {
+    scrollbar-width: thin;
+    scrollbar-color: #a8c9d9 transparent;
+}
+
+#about-view .about-scroll-area::-webkit-scrollbar {
+    width: 6px;
+}
+
+#about-view .about-scroll-area::-webkit-scrollbar-thumb {
+    background: #a8c9d9;
+    border-radius: 10px;
+}
+
+#about-view .about-scroll-area::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Smaller screens: keep the original portrait arrangement */
+@media (max-width: 700px) {
+    #about-view.about-portrait {
+        height: 650px;
+        padding: 15px;
+    }
+
+    #about-view .profile-collectible {
+        padding: 20px;
+    }
+
+    #about-view .collect-main {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    #about-view .collect-photo {
+        max-width: 240px;
+    }
+
+    #about-view .collect-intro {
+        text-align: center;
+    }
+
+    #about-view .collect-school-grid,
+    #about-view .collect-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #about-view .collect-achievements {
+        flex-wrap: wrap;
+    }
+
+    #about-view .collect-seal {
+        margin-left: 0;
+    }
+}
+
+
+
+/* ==========================================================
+   FINAL LAYOUT FIX
+   Landscape tablet, home button centered underneath,
+   and normal webpage scrolling (not an inner About Me scroll).
+   Appended intentionally so it overrides older conflicting rules.
+========================================================== */
+
+/* Let the whole document scroll naturally */
+html,
+body {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+/* The tablet frame remains LANDSCAPE.
+   Its children are stacked vertically so the home button sits below. */
+.profile-page {
+    width: 100%;
+    max-width: 1500px;
+    margin: 20px auto 35px;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.profile-tablet {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 12px !important;
+    box-sizing: border-box;
+}
+
+/* Screen takes the full tablet width; do not clip page content */
+.profile-screen {
+    flex: 0 0 auto !important;
+    width: 100%;
+    min-width: 0;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box;
+}
+
+/* Status bar stays at the top of the screen */
+.tablet-status {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* The active view determines the screen's natural height */
+.profile-screen-content {
+    height: auto !important;
+    min-height: 500px;
+    overflow: visible !important;
+    box-sizing: border-box;
+}
+
+.profile-view {
+    width: 100%;
+    height: auto !important;
+    min-height: 450px;
+    overflow: visible !important;
+    box-sizing: border-box;
+}
+
+.profile-view.active {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Put the physical home button at the bottom CENTER */
+.tablet-home-button {
+    position: static !important;
+    align-self: center !important;
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    height: 42px !important;
+    margin: 0 auto !important;
+    order: 2;
+}
+
+/* About Me uses the original full-size scrapbook dimensions.
+   The scrapbook extends the page; it does not get its own scrollbar. */
+#about-view.about-portrait {
+    position: relative !important;
+    inset: auto !important;
+    z-index: auto !important;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    height: auto !important;
+    min-height: 450px;
+    max-height: none !important;
+    padding: 25px 30px;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: visible !important;
+    background: #ffffff;
+}
+
+#about-view.about-portrait.active {
+    display: flex !important;
+}
+
+#about-view .profile-view-heading {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 15px;
+}
+
+#about-view .about-scroll-area {
+    flex: 0 0 auto !important;
+    width: 100%;
+    max-width: none;
+    height: auto !important;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 0;
+    overflow: visible !important;
+}
+
+#about-view .profile-collectible {
+    width: 100%;
+    max-width: 1200px;
+    min-width: 0;
+    margin: 25px auto;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+/* Match the original larger photo + introduction arrangement */
+#about-view .collect-main {
+    display: grid;
+    grid-template-columns: minmax(250px, 350px) minmax(0, 1fr);
+    gap: 35px;
+    align-items: center;
+    padding: 25px 0;
+}
+
+#about-view .collect-photo {
+    width: 100%;
+    max-width: 350px;
+    margin: auto;
+}
+
+#about-view .collect-intro h1 {
+    font-size: clamp(25px, 4vw, 38px);
+    line-height: 1.12;
+    margin: 18px 0 12px;
+}
+
+#about-view .collect-intro h3 {
+    font-size: 18px;
+}
+
+#about-view .collect-intro p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+#about-view .collect-section {
+    margin-top: 28px;
+}
+
+#about-view .collect-school-grid,
+#about-view .collect-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+#about-view .collect-school {
+    padding: 20px;
+}
+
+#about-view .collect-mini {
+    padding: 22px;
+}
+
+#about-view .collect-achievements {
+    margin-top: 28px;
+    padding: 22px;
+}
+
+/* Do not lock the body when About Me is open */
+body.about-open {
+    height: auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+/* Smaller screens: stack the scrapbook photo above the intro */
+@media (max-width: 700px) {
+    .profile-page {
+        margin: 12px auto 25px;
+        padding: 8px;
+    }
+
+    .profile-tablet {
+        padding: 8px !important;
+        border-radius: 22px;
+    }
+
+    .profile-screen-content {
+        padding: 14px 10px;
+    }
+
+    #about-view.about-portrait {
+        padding: 15px 10px;
+    }
+
+    #about-view .profile-collectible {
+        padding: 15px;
+    }
+
+    #about-view .collect-main {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    #about-view .collect-photo {
+        max-width: 240px;
+        margin: auto;
+    }
+
+    #about-view .collect-intro {
+        text-align: center;
+    }
+
+    #about-view .collect-school-grid,
+    #about-view .collect-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #about-view .collect-achievements {
+        flex-wrap: wrap;
+    }
+
+    #about-view .collect-seal {
+        margin-left: 0;
+    }
+}
+
+
+
+/* FINAL SIZE ADJUSTMENT: match the original resume/tablet width */
+.profile-page {
+    width: 100% !important;
+    max-width: 1200px !important;
+    margin: 20px auto 35px !important;
+    padding: 15px !important;
+    box-sizing: border-box !important;
+}
+
+.profile-tablet {
+    width: 100% !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 12px !important;
+    box-sizing: border-box !important;
+}
+
+.profile-screen {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 700px) {
+    .profile-page {
+        padding: 8px !important;
+    }
+    .profile-tablet {
+        padding: 8px !important;
+    }
+}
+
+
+/* =========================================
+   PROFILE PAGE - DARK MODE
+========================================= */
+
+/* Main tablet */
+html[data-theme="dark"] .profile-tablet {
+    background: #202a3d;
+}
+
+html[data-theme="dark"] .profile-screen {
+    background: #26344a;
+}
+
+html[data-theme="dark"] .profile-screen-content {
+    color: #f1f5f9;
+}
+
+/* Status bar */
+html[data-theme="dark"] .tablet-status {
+    background: rgba(32, 42, 61, 0.96);
+    color: #f1f5f9;
+}
+
+/* Home button */
+html[data-theme="dark"] .profile-tablet .tablet-home-button {
+    background: #26344a;
+}
+
+/* Profile menu cards */
+html[data-theme="dark"] .profile-menu-card,
+html[data-theme="dark"] .profile-menu-card:hover {
+    background-color: #26344a;
+    color: #f1f5f9;
+}
+
+/* About Me scrapbook */
+html[data-theme="dark"] .profile-collectible {
+    background: #202a3d;
+    color: #f1f5f9;
+    border-color: #52647d;
+    box-shadow: 0 8px 0 #151b2b;
+}
+
+html[data-theme="dark"] .collect-hero {
+    background: #263f59;
+    color: #f1f5f9;
+    border-color: #8ba9c4;
+}
+
+html[data-theme="dark"] .collect-intro h3 {
+    color: #7ee49a;
+}
+
+html[data-theme="dark"] .collect-school,
+html[data-theme="dark"] .collect-achievements {
+    background: #26344a;
+    color: #f1f5f9;
+    border-color: #52647d;
+    box-shadow: 4px 4px 0 #151b2b;
+}
+
+html[data-theme="dark"] .collect-school small {
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .collect-skills {
+    background: #244a3b;
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .collect-hobbies {
+    background: #51452b;
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .collect-stickers span {
+    background: #26344a;
+    color: #f1f5f9;
+    border-color: #8ba9c4;
+}
+
+/* Feature views and placeholder cards */
+html[data-theme="dark"] .feature-content h2,
+html[data-theme="dark"] .surprise-content h2,
+html[data-theme="dark"] .soundtrack-record-side h2 {
+    color: #9bcaff;
+}
+
+html[data-theme="dark"] .feature-placeholder {
+    background: #26344a;
+    color: #f1f5f9;
+    border-color: #52647d;
+}
+
+/* Soundtrack panels */
+html[data-theme="dark"] .soundtrack-player,
+html[data-theme="dark"] .soundtrack-lyrics {
+    background: #202a3d;
+    color: #f1f5f9;
+    border-color: #52647d;
+}
+
+html[data-theme="dark"] .soundtrack-panel-heading {
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .soundtrack-panel-heading small {
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .now-playing {
+    background: #263f35;
+}
+
+html[data-theme="dark"] .now-playing strong {
+    color: #9bcaff;
+}
+
+html[data-theme="dark"] .now-playing small {
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .lyrics-placeholder {
+    background: #26344a;
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .lyrics-text,
+html[data-theme="dark"] .lyrics-text p {
+    color: #f1f5f9;
+}
+
+/* Spotify controls and song picker */
+html[data-theme="dark"] .spotify-sdk-player {
+    background: #26344a;
+}
+
+html[data-theme="dark"] .spotify-player-status,
+html[data-theme="dark"] .playlist-list-heading {
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .spotify-track {
+    background: #26344a;
+    color: #f1f5f9;
+    border-color: #52647d;
+}
+
+html[data-theme="dark"] .song-picker-toggle,
+html[data-theme="dark"] .song-picker-menu {
+    background: #26344a;
+    color: #f1f5f9;
+    border-color: #52647d;
+}
+
+html[data-theme="dark"] .song-picker-option {
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .song-picker-option:hover,
+html[data-theme="dark"] .song-picker-option.selected {
+    background: #354b60;
+    color: #9ee8b2;
+}
+
+html[data-theme="dark"] .selected-song-info strong {
+    color: #9bcaff;
+}
+
+html[data-theme="dark"] .selected-song-info small,
+html[data-theme="dark"] .song-picker-option-details small {
+    color: #cbd5e1;
+}
+
+/* Surprise Me */
+html[data-theme="dark"] .surprise-message {
+    background: #26344a;
+    color: #f1f5f9;
+    border-color: #e85c54;
+}
+
+/* Full-screen About Me view */
+html[data-theme="dark"] #about-view.about-portrait {
+    background: #151b2b;
+}

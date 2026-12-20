@@ -1,6 +1,10 @@
 
 {% extends "base.html" %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='queue.css') }}">
+{% endblock %}
+
 {% block content %}
 <div class="queue-page">
     <div class="queue-container">

@@ -1,6 +1,11 @@
 {% extends "base.html" %}
 
 {% block content %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='contacts.css') }}">
+{% endblock %}
+
 <div class="contact-page">
 
     <div class="contacts-tablet">

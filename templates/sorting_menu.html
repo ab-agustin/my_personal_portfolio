@@ -2,6 +2,11 @@
 
 {% block title %}Sorting Menu{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='works.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='sorting.css') }}">
+{% endblock %}
+
 {% block content %}
 <div class="works-page">
 
@@ -59,7 +64,7 @@
                         <h3>Quick Sort</h3>
                         <p>Sort values around a pivot.</p>
                     </a>
-                    
+
                     <a href="{{ url_for('merge_sort') }}"
                        class="work-app sorting-menu-card">
                         <div class="sorting-menu-icon">⇆</div>

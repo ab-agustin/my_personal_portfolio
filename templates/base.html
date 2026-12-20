@@ -1,14 +1,30 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>{% block title %}My Portfolio{% endblock %}</title>
+
+    <!-- Apply saved theme before loading the page -->
+    <script>
+        const savedTheme = localStorage.getItem("portfolio-theme") || "light";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+    </script>
+
+    <!-- Shared CSS -->
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Page-specific CSS -->
+    {% block extra_css %}{% endblock %}
 </head>
+
 <body>
     <nav class="navbar">
+
         <a href="{{ url_for('index') }}" class="nav-logo">
             ✦ MY PORTFOLIO
         </a>
@@ -18,13 +34,49 @@
             <a href="{{ url_for('profile') }}">Profile</a>
             <a href="{{ url_for('contact') }}">Contacts</a>
             <a href="{{ url_for('works') }}">Works</a>
+
+            <button type="button" id="theme-toggle" class="theme-toggle">
+                🌙 Dark Mode
+            </button>
         </div>
+
     </nav>
 
     <main class="main-content">
         {% block content %}{% endblock %}
     </main>
+
+    <!-- Theme Toggle Script -->
+    <script>
+        const themeButton = document.getElementById("theme-toggle");
+
+        function updateThemeButton() {
+            const currentTheme =
+                document.documentElement.getAttribute("data-theme");
+
+            if (currentTheme === "dark") {
+                themeButton.textContent = "☀️ Light Mode";
+            } else {
+                themeButton.textContent = "🌙 Dark Mode";
+            }
+        }
+
+        themeButton.addEventListener("click", function () {
+            const currentTheme =
+                document.documentElement.getAttribute("data-theme");
+
+            const newTheme =
+                currentTheme === "dark" ? "light" : "dark";
+
+            document.documentElement.setAttribute("data-theme", newTheme);
+
+            localStorage.setItem("portfolio-theme", newTheme);
+
+            updateThemeButton();
+        });
+
+        updateThemeButton();
+    </script>
+
 </body>
 </html>
-
-

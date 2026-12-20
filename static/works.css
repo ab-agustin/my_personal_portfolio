@@ -1,0 +1,395 @@
+
+/* =========================
+   WORKS TABLET PAGE
+========================= */
+
+.works-page {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.works-tablet {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #ffffff;
+    border: 4px solid #48b94d;
+    border-radius: 30px;
+    box-shadow: 0 8px 0 #178a42,
+                0 18px 30px rgba(23, 138, 66, 0.18);
+}
+
+/* Tablet screen and Toy Story background */
+.works-screen {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    border: 3px solid #48b94d;
+    border-radius: 17px;
+    background-color: #eaf6ff;
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(17, 48, 88, 0.12),
+            rgba(17, 48, 88, 0.45)
+        ),
+        url("/static/images/toystory_background.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Top status bar */
+.tablet-status {
+    min-height: 35px;
+    padding: 0 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #183653;
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 2px solid #48b94d;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.status-icons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.wifi-icon {
+    font-size: 23px;
+    transform: rotate(-25deg);
+}
+
+/* Battery */
+.battery {
+    width: 23px;
+    height: 12px;
+    padding: 2px;
+    position: relative;
+    border: 1.5px solid #178a42;
+    border-radius: 3px;
+    box-sizing: border-box;
+}
+
+.battery::after {
+    content: "";
+    position: absolute;
+    right: -4px;
+    top: 2px;
+    width: 3px;
+    height: 5px;
+    background: #178a42;
+    border-radius: 0 2px 2px 0;
+}
+
+.battery-level {
+    width: 80%;
+    height: 100%;
+    background: #48b94d;
+    border-radius: 1px;
+}
+
+/* Content inside tablet */
+.works-screen-content {
+    padding: 22px;
+}
+
+.works-header {
+    margin-bottom: 22px;
+    text-align: left;
+    color: white;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+.works-label {
+    display: inline-block;
+    margin-bottom: 7px;
+    padding: 5px 9px;
+    color: #183653;
+    background: #8ef19a;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.works-header h1 {
+    margin: 0 0 7px;
+    color: white;
+    font-size: clamp(28px, 4vw, 43px);
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.works-header p {
+    margin: 0;
+    color: white;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =========================
+   APP CARDS — 3 x 3
+========================= */
+
+.works-apps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.work-app {
+    min-width: 0;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    color: #183653;
+    text-decoration: none;
+    background: #ffffff;
+    border: 2px solid #48b94d;
+    border-radius: 16px;
+    box-shadow: 0 5px 12px rgba(9, 30, 55, 0.18);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.work-app:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(23, 138, 66, 0.3);
+}
+
+/* Larger image area */
+.app-picture {
+    width: 100%;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.app-picture .work-image {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+}
+
+.picture-placeholder {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #178a42;
+    border: 2px dashed #48b94d;
+    border-radius: 9px;
+    font-size: 25px;
+    font-weight: normal;
+}
+
+.work-app h3 {
+    margin: 10px 0 3px;
+    color: #178a42;
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* Bottom screen text */
+.works-footer {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: white;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.footer-stars {
+    color: #ffe36e;
+    font-size: 16px;
+    letter-spacing: 3px;
+}
+
+/* =========================
+   WORKS PAGE RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1000px) {
+    .works-page {
+        padding: 10px;
+    }
+
+    .works-screen-content {
+        padding: 16px;
+    }
+
+    .works-apps {
+        gap: 10px;
+    }
+
+    .work-app {
+        padding: 10px;
+    }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+    .works-page {
+        margin: 15px auto;
+        padding: 6px;
+    }
+
+    .works-tablet {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 6px;
+        padding: 6px;
+        border-radius: 22px;
+    }
+
+    .works-screen {
+        flex: 1 1 0;
+        min-width: 0;
+        border-radius: 12px;
+    }
+
+    .tablet-status {
+        min-height: 30px;
+        padding: 0 9px;
+        font-size: 8px;
+    }
+
+    .status-icons {
+        gap: 7px;
+    }
+
+    .works-screen-content {
+        padding: 12px 9px;
+    }
+
+    .works-header {
+        margin-bottom: 15px;
+    }
+
+    .works-header h1 {
+        font-size: 25px;
+    }
+
+    .works-header p {
+        font-size: 12px;
+    }
+
+    /* Two columns on small phones */
+    .works-apps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .work-app {
+        padding: 8px;
+        border-radius: 12px;
+    }
+
+    .work-app h3 {
+        font-size: 12px;
+    }
+
+    .picture-placeholder {
+        width: 28px;
+        height: 28px;
+        font-size: 20px;
+    }
+
+    .tablet-home-button {
+        flex: 0 0 28px;
+        width: 28px;
+        height: 28px;
+        border-width: 2px;
+    }
+
+    .tablet-home-button span {
+        width: 12px;
+        height: 12px;
+        border-width: 1px;
+    }
+
+    .works-footer {
+        margin-top: 12px;
+        font-size: 7px;
+        letter-spacing: 0.5px;
+    }
+
+    .footer-stars {
+        font-size: 12px;
+    }
+}
+/* =========================
+   WORKS DARK MODE
+========================= */
+
+/* Tablet frame */
+html[data-theme="dark"] .works-tablet {
+    background: #202a3d;
+}
+
+/* Tablet screen - retain Toy Story background */
+html[data-theme="dark"] .works-screen {
+    background-color: #151b2b;
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(10, 18, 35, 0.35),
+            rgba(10, 18, 35, 0.75)
+        ),
+        url("/static/images/toystory_background.png");
+}
+
+/* Status bar */
+html[data-theme="dark"] .tablet-status {
+    color: #f1f5f9;
+    background: rgba(32, 42, 61, 0.96);
+}
+
+/* App cards */
+html[data-theme="dark"] .work-app {
+    color: #f1f5f9;
+    background: #26344a;
+}
+
+/* App titles */
+html[data-theme="dark"] .work-app h3 {
+    color: #7ee49a;
+}
+
+/* Placeholder icons */
+html[data-theme="dark"] .picture-placeholder {
+    color: #7ee49a;
+}
+
+/* Keep header and footer readable */
+html[data-theme="dark"] .works-header,
+html[data-theme="dark"] .works-header h1,
+html[data-theme="dark"] .works-header p,
+html[data-theme="dark"] .works-footer {
+    color: #ffffff;
+}

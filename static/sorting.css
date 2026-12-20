@@ -1,0 +1,1292 @@
+/* ==============================
+   SORTING MENU
+============================== */
+
+.sorting-menu-page {
+    width: min(100%, 900px);
+    margin: 0 auto;
+    padding: 24px;
+    color: #183653;
+    font-family: "Trebuchet MS", sans-serif;
+    text-align: center;
+}
+
+.sorting-menu-header {
+    margin-bottom: 28px;
+}
+
+.sorting-menu-header > p {
+    color: #178a42;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.sorting-menu-header h1 {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    margin: 0 0 10px;
+}
+
+.sorting-menu-header span {
+    color: #52677b;
+}
+
+.sorting-menu-apps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: min(100%, 650px);
+    margin: 20px auto;
+}
+
+.sorting-menu-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 125px;
+    padding: 12px;
+    box-sizing: border-box;
+    background: #fff;
+    border: 3px solid #d9e8f2;
+    border-radius: 20px;
+    box-shadow: 0 5px 0 #c5d8e5;
+    color: #183653;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.sorting-menu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 0 #c5d8e5;
+    border-color: #48b94d;
+}
+
+.sorting-menu-icon {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 8px;
+    border-radius: 16px;
+    background: #e4f7d9;
+    color: #178a42;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.sorting-menu-card h2 {
+    margin: 0 0 8px;
+    font-size: 1.1rem;
+}
+
+.sorting-menu-card p {
+    margin: 4px 0 0;
+    color: #52677b;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.sorting-back-button {
+    display: inline-block;
+    padding: 11px 22px;
+    background: #178a42;
+    color: #fff;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.sorting-back-button:hover {
+    background: #116b32;
+}
+
+@media (max-width: 520px) {
+    .sorting-menu-page {
+        padding: 18px 12px;
+    }
+
+    .sorting-menu-apps {
+        gap: 8px;
+    }
+
+    .sorting-menu-card {
+        min-height: 110px;
+        padding: 8px;
+    }
+
+    .sorting-menu-card h2 {
+        font-size: 1rem;
+    }
+
+    .sorting-menu-card p {
+        font-size: 0.8rem;
+    }
+}
+
+
+/* ==============================
+   SORTING ACTIVITY PAGES (BASE)
+============================== */
+
+.sorting-page {
+    width: min(100% - 32px, 1000px);
+    margin: 32px auto;
+    color: #183653;
+    font-family: "Trebuchet MS", sans-serif;
+}
+
+.sorting-page-header {
+    margin: 20px 0;
+}
+
+.sorting-page-header h1 {
+    margin-bottom: 8px;
+    color: #183653;
+}
+
+.sorting-page-header p {
+    color: #526b80;
+}
+
+.sorting-workspace {
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #d5e5ed;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(24, 54, 83, 0.08);
+}
+
+.sorting-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.sorting-message {
+    min-height: 24px;
+    margin: 12px 0;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #183653;
+}
+
+/* Controls & Buttons */
+.sorting-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.sorting-controls label,
+.sorting-speed label {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.sorting-controls select,
+.sorting-controls input,
+.sorting-speed select {
+    max-width: 100%;
+    padding: 8px 10px;
+    border: 2px solid #b9dce5;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.sorting-button-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+}
+
+.custom-array-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.custom-array-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+.sorting-controls button,
+.sorting-playback button {
+    padding: 9px 13px;
+    border: none;
+    border-radius: 9px;
+    background: #178a42;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease, filter 0.2s ease;
+}
+
+.sorting-controls button:hover,
+.sorting-playback button:hover {
+    background: #116b32;
+}
+
+.sorting-playback {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.sorting-playback button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.sorting-speed {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+/* Color Legend (Shared across all sorting pages) */
+.sorting-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 10px;
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+    color: #334155;
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 500;
+}
+
+.legend-dot,
+.legend-box {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border-radius: 4px;
+}
+
+.legend-box.compare { background: #f2b544; }
+.legend-box.sorted { background: #62c779; }
+.legend-box.normal { background: #55b9c9; }
+
+.legend-minimum,
+.legend-pivot {
+    background-color: #ef4444;
+}
+
+.legend-comparing {
+    background-color: #22c55e;
+}
+
+.legend-sorted {
+    background-color: #f59e0b;
+}
+
+.legend-unsorted {
+    background-color: #bae6fd;
+    border: 1px solid #7dd3fc;
+}
+
+/* Back button below workspace */
+.sorting-footer {
+    margin-top: 24px;
+    text-align: center;
+}
+
+.sorting-back {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #178a42;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.sorting-back:hover {
+    background: #116b32;
+    transform: translateY(-2px);
+}
+
+
+/* ==============================
+   SHARED BAR VISUALIZER FALLBACK
+============================== */
+
+.sorting-bars {
+    display: grid;
+    align-items: end;
+    justify-content: stretch;
+    height: 210px;
+    gap: 5px;
+    padding: 15px 4px 0;
+    overflow: visible;
+}
+
+.sorting-bar {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    max-width: 80px;
+    align-items: flex-start;
+    justify-content: center;
+    border-radius: 7px 7px 0 0;
+    transition: height 0.2s ease;
+}
+
+.bar-value {
+    padding-top: 6px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #183653;
+}
+
+.bar-normal { background: #55b9c9; }
+.bar-comparing { background: #f2b544; }
+.bar-sorted { background: #62c779; }
+
+
+/* =========================================
+   TWO-COLUMN WORKSPACE (CONTROLS + CODE)
+========================================= */
+
+.sorting-visual-section {
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.sorting-bottom-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: stretch;
+    margin-top: 24px;
+}
+
+/* Left: Controls card */
+.sorting-controls-panel {
+    min-width: 0;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #d5e5ed;
+    border-radius: 16px;
+}
+
+.sorting-controls-panel h2,
+.sorting-code-header h2 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.sorting-controls-panel h2 {
+    color: #183653;
+    margin-bottom: 14px;
+}
+
+.sorting-controls-panel .sorting-controls {
+    display: block;
+    margin-top: 12px;
+}
+
+.sorting-controls-panel .sorting-playback {
+    justify-content: flex-start;
+    margin-top: 18px;
+}
+
+.sorting-controls-panel .sorting-speed {
+    justify-content: flex-start;
+}
+
+/* Right: Code panel card */
+.sorting-code-panel {
+    min-width: 0;
+    padding: 20px;
+    background: #ffffff;
+    border: 2px solid #b9dfc5;
+    border-radius: 16px;
+    color: #183653;
+    box-shadow: 0 3px 8px rgba(24, 54, 83, 0.06);
+}
+
+.sorting-code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.sorting-code-header h2 {
+    color: #178a42;
+}
+
+.sorting-code-header span {
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: #e2f8e7;
+    color: #178a42;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.sorting-code {
+    margin: 0;
+    padding: 13px;
+    overflow-x: auto;
+    border-radius: 10px;
+    background: #f4f6f7;
+    color: #245438;
+    font-family: Consolas, monospace;
+    font-size: 0.85rem;
+    line-height: 2;
+}
+
+.sorting-code code {
+    font-family: inherit;
+}
+
+.code-line {
+    display: block;
+    padding: 2px 9px;
+    border-radius: 6px;
+    white-space: pre;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* Amber active line highlight */
+.code-line.active-code-line {
+    background: #f2b544;
+    color: #183653;
+    font-weight: bold;
+}
+
+.sorting-code-caption {
+    margin: 12px 0 0;
+    color: #526b5b;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   INSERTION SORT - JESSIE SPRITE SHEET
+========================================= */
+
+.character-slot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-width: 0;
+    height: 100%;
+    border-bottom: 3px solid #b9dce5;
+    position: relative;
+    overflow: visible;
+}
+
+.character-item {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    min-width: 0;
+    transform: translate(0, 0);
+    transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.sorting-character-image {
+    display: block;
+    width: 100%;
+    max-width: 95px;
+    height: 125px;
+    object-fit: contain;
+    object-position: bottom center;
+    user-select: none;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.2));
+}
+
+.character-number {
+    position: relative;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    min-height: 25px;
+    margin-top: 5px;
+    padding: 3px 8px;
+    border-radius: 15px;
+    background: #ffffff;
+    border: 2px solid #b9dce5;
+    color: #183653;
+    font-weight: bold;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.character-normal .character-number { border-color: #55b9c9; }
+.character-comparing .character-number { background: #fff0c7; border-color: #f2b544; }
+.character-sorted .character-number { background: #e2f8e7; border-color: #62c779; }
+.character-key .character-number { background: #ffe1e8; border-color: #d81b60; }
+
+.character-empty {
+    height: 75%;
+    border: 2px dashed #d81b60;
+    border-radius: 10px 10px 0 0;
+    background: rgba(216, 27, 96, 0.06);
+}
+
+.insertion-key-area {
+    display: grid;
+    gap: 5px;
+    min-height: 165px;
+    margin-top: 12px;
+    padding: 8px 4px;
+    align-items: start;
+}
+
+.character-key-slot {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-width: 0;
+    overflow: visible;
+}
+
+.character-key {
+    z-index: 5;
+}
+
+.jessie-sprite {
+    display: block;
+    flex-shrink: 0;
+    width: 140px;
+    height: 155px;
+    max-width: none;
+    background-image: url("/static/images/sprite_jessie.png");
+    background-repeat: no-repeat;
+    background-size: 400% 200%;
+    background-position: 0% 0%;
+    mix-blend-mode: multiply;
+    transform-origin: center bottom;
+    will-change: transform, background-position;
+    user-select: none;
+    pointer-events: none;
+}
+
+.character-item.is-walking .jessie-sprite {
+    animation: jessie-walk 550ms ease-in-out both;
+}
+
+.character-item.is-lifting .jessie-sprite {
+    animation: jessie-lift 550ms ease-in-out both;
+}
+
+@keyframes jessie-walk {
+    0% { transform: translateY(0) rotate(0deg); }
+    20% { transform: translateY(-5px) rotate(-3deg); }
+    40% { transform: translateY(0) rotate(2deg); }
+    60% { transform: translateY(-4px) rotate(-2deg); }
+    80% { transform: translateY(0) rotate(2deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes jessie-lift {
+    0% { transform: translateY(0) scale(1); }
+    30% { transform: translateY(-12px) scale(1.03); }
+    65% { transform: translateY(-7px) scale(1.02); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+
+/* =========================================
+   SELECTION SORT - STATIC BUZZ CHARACTER
+========================================= */
+
+.selection-character-area {
+    width: 100%;
+    height: 125px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+}
+
+.selection-character {
+    display: block;
+    width: 105px;
+    height: 120px;
+    object-fit: contain;
+    object-position: bottom center;
+    background: transparent;
+    transform-origin: center bottom;
+    user-select: none;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   QUICK SORT - ALIEN STATIC SPRITE
+========================================= */
+
+.quick-sort-characters {
+    display: grid !important;
+    align-items: end !important;
+    justify-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 145px !important;
+    padding: 8px 12px 2px !important;
+    margin-bottom: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.alien-slot {
+    width: 100%;
+    height: 195px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-width: 0;
+}
+
+.alien-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+    will-change: transform;
+}
+
+.alien-image {
+    display: block;
+    width: var(--alien-w, 110px);
+    height: var(--alien-h, 125px);
+    object-fit: contain;
+    object-position: bottom center;
+    background: transparent;
+    transform-origin: center bottom;
+    transform: scale(var(--alien-scale, 1));
+    user-select: none;
+    pointer-events: none;
+}
+
+.alien-shadow {
+    width: 60%;
+    height: 7px;
+    margin-top: -2px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.14);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.alien-number {
+    margin-top: 5px;
+    padding: 3px 12px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.3;
+    transition: background-color 0.2s ease, color 0.2s ease,
+                transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.alien-normal .alien-number {
+    background-color: #bae6fd;
+    color: #0c4a6e;
+}
+
+.alien-pivot .alien-number {
+    background-color: #ef4444;
+    color: #fff;
+    transform: scale(1.1);
+    box-shadow: 0 3px 10px rgba(239, 68, 68, 0.45);
+}
+
+.alien-pivot .alien-shadow {
+    background: rgba(239, 68, 68, 0.35);
+    transform: scaleX(1.15);
+}
+
+.alien-comparing .alien-number {
+    background-color: #22c55e;
+    color: #fff;
+    transform: scale(1.1);
+    box-shadow: 0 3px 10px rgba(34, 197, 94, 0.45);
+}
+
+.alien-comparing .alien-shadow {
+    background: rgba(34, 197, 94, 0.35);
+    transform: scaleX(1.15);
+}
+
+.alien-sorted .alien-number {
+    background-color: #f59e0b;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
+}
+
+.alien-sorted .alien-shadow {
+    background: rgba(245, 158, 11, 0.28);
+}
+
+/* Single-turn Alien bounces (preserves --alien-scale) */
+.alien-image.bounce-check {
+    animation: alien-check-hop 280ms ease-out 1;
+}
+
+.alien-image.bounce-pivot {
+    animation: alien-pivot-bounce 380ms ease-out 1;
+}
+
+.alien-image.bounce-swap {
+    animation: alien-swap-bounce 420ms ease-out 1;
+}
+
+.alien-image.bounce-complete {
+    animation: alien-celebrate 650ms ease-out 1;
+}
+
+@keyframes alien-check-hop {
+    0%, 100% { transform: translateY(0) scale(var(--alien-scale, 1)); }
+    45% { transform: translateY(-10px) scale(var(--alien-scale, 1)); }
+}
+
+@keyframes alien-pivot-bounce {
+    0%, 100% { transform: translateY(0) scale(var(--alien-scale, 1)); }
+    40% { transform: translateY(-16px) scale(calc(var(--alien-scale, 1) * 1.04)); }
+    75% { transform: translateY(-4px) scale(var(--alien-scale, 1)); }
+}
+
+@keyframes alien-swap-bounce {
+    0%, 100% { transform: translateY(0) scale(var(--alien-scale, 1)); }
+    40% { transform: translateY(-22px) scale(calc(var(--alien-scale, 1) * 1.05)); }
+    75% { transform: translateY(-5px) scale(var(--alien-scale, 1)); }
+}
+
+@keyframes alien-celebrate {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(var(--alien-scale, 1)); }
+    30% { transform: translateY(-20px) rotate(-4deg) scale(var(--alien-scale, 1)); }
+    65% { transform: translateY(-10px) rotate(4deg) scale(var(--alien-scale, 1)); }
+}
+
+
+/* =========================================
+   RESPONSIVE STYLES
+========================================= */
+
+@media (max-width: 700px) {
+    .sorting-bottom-section {
+        grid-template-columns: 1fr;
+    }
+
+    .sorting-controls-panel,
+    .sorting-code-panel {
+        padding: 14px;
+    }
+
+    .sorting-code {
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .sorting-page {
+        width: calc(100% - 20px);
+        margin: 20px auto;
+    }
+
+    .sorting-workspace {
+        padding: 12px;
+    }
+
+    .sorting-bars {
+        height: 165px;
+        gap: 3px;
+    }
+
+    .sorting-controls button,
+    .sorting-playback button {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+    }
+
+    .sorting-character-image {
+        height: 95px;
+    }
+
+    .jessie-sprite {
+        width: 105px;
+        height: 120px;
+    }
+
+    .character-number {
+        min-width: 22px;
+        min-height: 22px;
+        padding: 2px 5px;
+        font-size: 0.75rem;
+    }
+
+    .insertion-key-area {
+        min-height: 130px;
+    }
+
+    .selection-character-area {
+        height: 105px;
+    }
+
+    .selection-character {
+        width: 90px;
+        height: 100px;
+    }
+
+    .quick-sort-characters {
+        min-height: 115px !important;
+        gap: 3px !important;
+    }
+
+    .alien-slot {
+        height: 150px;
+    }
+
+    .alien-number {
+        padding: 2px 6px;
+        font-size: 0.75rem;
+    }
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .character-item {
+        transition: none !important;
+    }
+
+    .alien-image {
+        animation: none !important;
+    }
+}
+/* =========================================
+   QUICK SORT - SINGLE ALIEN FROM SPRITE SHEET
+========================================= */
+
+.alien-sprite-frame {
+    display: block;
+    width: var(--alien-w, 110px);
+    height: var(--alien-h, 125px);
+    background-image: url("/static/images/sprite_alien.png");
+    background-repeat: no-repeat;
+    background-size: 400% 200%;
+    background-position: 0% 0%; /* Top-left single Alien pose */
+    mix-blend-mode: multiply;
+    transform-origin: center bottom;
+    transform: scale(var(--alien-scale, 1));
+    user-select: none;
+    pointer-events: none;
+}
+
+.alien-empty-slot {
+    width: 75%;
+    height: 115px;
+    border: 2px dashed #ef4444;
+    border-radius: 12px;
+    background: rgba(239, 68, 68, 0.06);
+}
+
+#quick-pivot-area {
+    display: grid;
+    gap: 8px;
+    min-height: 165px;
+    margin-top: 8px;
+    padding: 4px 12px;
+    align-items: start;
+    justify-items: center;
+}
+
+.quick-pivot-slot {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+/* Single-turn bounce animations (uses .alien-sprite-frame) */
+.alien-sprite-frame.bounce-check {
+    animation: alien-check-hop 280ms ease-out 1;
+}
+
+.alien-sprite-frame.bounce-pivot {
+    animation: alien-pivot-bounce 380ms ease-out 1;
+}
+
+.alien-sprite-frame.bounce-swap {
+    animation: alien-swap-bounce 420ms ease-out 1;
+}
+
+.alien-sprite-frame.bounce-complete {
+    animation: alien-celebrate 650ms ease-out 1;
+}
+/* =========================================
+   QUICK SORT - VISUALGO MOVEMENT & COLORS
+========================================= */
+
+.quick-sort-characters {
+    display: grid !important;
+    align-items: end !important;
+    justify-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-height: 270px !important;
+    height: auto !important;
+    padding: 18px 12px 24px !important;
+    margin-bottom: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.alien-slot {
+    width: 100%;
+    height: 235px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    min-width: 0;
+}
+
+/* Default: raised up slightly (for sorted & waiting partitions) */
+.alien-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+    will-change: transform;
+    transition: transform 360ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Active partition drops down below the resting row */
+.alien-slot.is-active .alien-item {
+    margin-top: 52px;
+}
+
+.alien-sprite-frame {
+    display: block;
+    width: var(--alien-w, 110px);
+    height: var(--alien-h, 125px);
+    background-image: url("/static/images/sprite_alien.png");
+    background-repeat: no-repeat;
+    background-size: 400% 200%;
+    background-position: 0% 0%;
+    mix-blend-mode: multiply;
+    transform-origin: center bottom;
+    transform: scale(var(--alien-scale, 1));
+    user-select: none;
+    pointer-events: none;
+}
+
+.alien-shadow {
+    width: 60%;
+    height: 7px;
+    margin-top: -2px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.14);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.alien-number {
+    margin-top: 5px;
+    padding: 3px 12px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.3;
+    transition: background-color 0.2s ease, color 0.2s ease,
+                transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Video-exact colors */
+.alien-normal .alien-number {
+    background-color: #bae6fd;
+    color: #0c4a6e;
+}
+
+.alien-pivot .alien-number {
+    background-color: #facc15;
+    color: #183653;
+    transform: scale(1.1);
+    box-shadow: 0 3px 10px rgba(250, 204, 21, 0.5);
+}
+
+.alien-comparing .alien-number {
+    background-color: #ef4444;
+    color: #ffffff;
+    transform: scale(1.1);
+    box-shadow: 0 3px 10px rgba(239, 68, 68, 0.45);
+}
+
+.alien-less .alien-number {
+    background-color: #22c55e;
+    color: #ffffff;
+}
+
+.alien-greater .alien-number {
+    background-color: #9333ea;
+    color: #ffffff;
+}
+
+.alien-sorted .alien-number {
+    background-color: #f59e0b;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
+}
+
+/* Legend dots */
+.legend-qs-pivot { background-color: #facc15; }
+.legend-qs-comparing { background-color: #ef4444; }
+.legend-qs-less { background-color: #22c55e; }
+.legend-qs-greater { background-color: #9333ea; }
+.legend-sorted { background-color: #f59e0b; }
+.legend-unsorted { background-color: #bae6fd; border: 1px solid #7dd3fc; }
+
+/* Single-turn bounce animations */
+.alien-sprite-frame.bounce-check { animation: alien-check-hop 280ms ease-out 1; }
+.alien-sprite-frame.bounce-pivot { animation: alien-pivot-bounce 380ms ease-out 1; }
+.alien-sprite-frame.bounce-swap { animation: alien-swap-bounce 420ms ease-out 1; }
+.alien-sprite-frame.bounce-complete { animation: alien-celebrate 650ms ease-out 1; }
+/* =========================================
+   ALIEN SPRITE FRAME ANIMATION (4x2 SHEET)
+   Row 1: 0% 0% | 33.333% 0% | 66.666% 0% | 100% 0%
+   Row 2: 0% 100% | 33.333% 100% | 66.666% 100% | 100% 100%
+========================================= */
+
+.alien-sprite-frame {
+    display: block;
+    width: var(--alien-w, 110px);
+    height: var(--alien-h, 125px);
+    background-image: url("/static/images/sprite_alien.png");
+    background-repeat: no-repeat;
+    background-size: 400% 200%;
+    background-position: 0% 0%; /* Resting pose (top-left) */
+    mix-blend-mode: multiply;
+    transform-origin: center bottom;
+    transform: scale(var(--alien-scale, 1));
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Pag nagche-check / comparing (lakad o bounce pose sa Row 1) */
+.alien-sprite-frame.bounce-check {
+    animation:
+        alien-walk-row1 320ms steps(1, end) infinite,
+        alien-check-hop 280ms ease-out 1;
+}
+
+/* Pag siya ang Pivot (masiglang pose sa Row 2) */
+.alien-sprite-frame.bounce-pivot {
+    animation:
+        alien-pivot-frames 380ms steps(1, end) 1,
+        alien-pivot-bounce 380ms ease-out 1;
+}
+
+/* Pag nagpapalit / swapping (tumatakbo ang paa sa Row 1) */
+.alien-sprite-frame.bounce-swap {
+    animation:
+        alien-walk-row1 320ms steps(1, end) 2,
+        alien-swap-bounce 420ms ease-out 1;
+}
+
+/* Pag tapos na ang sorting (celebration wave sa Row 2) */
+.alien-sprite-frame.bounce-complete {
+    animation:
+        alien-celebrate-frames 650ms steps(1, end) infinite,
+        alien-celebrate 650ms ease-out 1;
+}
+
+/* Sprite frame cycling (paa at kamay) */
+@keyframes alien-walk-row1 {
+    0%   { background-position: 0% 0%; }
+    25%  { background-position: 33.333% 0%; }
+    50%  { background-position: 66.666% 0%; }
+    75%  { background-position: 100% 0%; }
+    100% { background-position: 0% 0%; }
+}
+
+@keyframes alien-pivot-frames {
+    0%   { background-position: 0% 100%; }
+    50%  { background-position: 33.333% 100%; }
+    100% { background-position: 66.666% 100%; }
+}
+
+@keyframes alien-celebrate-frames {
+    0%   { background-position: 33.333% 100%; }
+    33%  { background-position: 66.666% 100%; }
+    66%  { background-position: 100% 100%; }
+    100% { background-position: 33.333% 100%; }
+}
+
+/* Up-and-down hop kasabay ng galaw ng paa */
+@keyframes alien-check-hop {
+    0%, 100% { transform: scale(var(--alien-scale, 1)) translateY(0); }
+    50%      { transform: scale(var(--alien-scale, 1)) translateY(-10px); }
+}
+
+@keyframes alien-pivot-bounce {
+    0%, 100% { transform: scale(var(--alien-scale, 1)) translateY(0); }
+    45%      { transform: scale(var(--alien-scale, 1)) translateY(-14px); }
+}
+
+@keyframes alien-swap-bounce {
+    0%, 100% { transform: scale(var(--alien-scale, 1)) translateY(0); }
+    50%      { transform: scale(var(--alien-scale, 1)) translateY(-16px); }
+}
+
+@keyframes alien-celebrate {
+    0%, 100% { transform: scale(var(--alien-scale, 1)) translateY(0); }
+    50%      { transform: scale(var(--alien-scale, 1)) translateY(-12px); }
+}
+
+/* =========================================
+   MERGE SORT - SPRITE & 3-LANE MOVEMENT
+========================================= */
+
+.merge-sort-characters {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    min-height: 220px !important;
+    margin-bottom: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.merge-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    position: absolute;
+    transform: translateX(-50%);
+    will-change: left, top;
+}
+
+.merge-sprite-frame {
+    display: block;
+    width: var(--char-w, 100px);
+    height: var(--char-h, 115px);
+    background-image: url("/static/images/sprite_merge.png");
+    background-repeat: no-repeat;
+    background-size: 400% 200%;
+    background-position: 0% 0%;
+    mix-blend-mode: multiply;
+    transform-origin: center bottom;
+    transform: scale(var(--char-scale, 1));
+    user-select: none;
+    pointer-events: none;
+}
+
+.merge-shadow {
+    width: 60%;
+    height: 7px;
+    margin-top: -2px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.14);
+}
+
+.merge-number {
+    margin-top: 5px;
+    padding: 3px 12px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.3;
+    transition: background-color 0.2s ease, color 0.2s ease,
+                transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Status badge colors */
+.merge-normal .merge-number {
+    background-color: #bae6fd;
+    color: #0c4a6e;
+}
+
+.merge-left .merge-number {
+    background-color: #22c55e;
+    color: #ffffff;
+}
+
+.merge-right .merge-number {
+    background-color: #9333ea;
+    color: #ffffff;
+}
+
+.merge-comparing .merge-number {
+    background-color: #ef4444;
+    color: #ffffff;
+    transform: scale(1.1);
+    box-shadow: 0 3px 10px rgba(239, 68, 68, 0.45);
+}
+
+.merge-sorted .merge-number {
+    background-color: #f59e0b;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
+}
+
+/* Legend dots */
+.legend-ms-left { background-color: #22c55e; }
+.legend-ms-right { background-color: #9333ea; }
+
+/* Walk/hop animations (reuses the keyframes from Quick Sort) */
+.merge-sprite-frame.bounce-check {
+    animation:
+        alien-walk-row1 320ms steps(1, end) infinite,
+        alien-check-hop 280ms ease-out 1;
+}
+
+.merge-sprite-frame.bounce-swap {
+    animation:
+        alien-walk-row1 320ms steps(1, end) 2,
+        alien-swap-bounce 420ms ease-out 1;
+}
+
+.merge-sprite-frame.bounce-complete {
+    animation:
+        alien-celebrate-frames 650ms steps(1, end) infinite,
+        alien-celebrate 650ms ease-out 1;
+}

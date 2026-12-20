@@ -1,0 +1,450 @@
+
+{% extends "base.html" %}
+
+{% block title %}Binary Tree{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='binary_tree.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="binary-page">
+
+    <!-- HEADER -->
+    <div class="binary-header">
+        <h1>Binary Tree</h1>
+        <p>Explore and perform operations on a Binary Tree.</p>
+    </div>
+
+
+    <!-- TREE VISUALIZATION -->
+    <div class="binary-panel">
+
+        <h2>Tree Visualization</h2>
+
+        {% macro draw_tree(node) %}
+            {% if node %}
+                <li class="tree-node-item">
+
+                    <div class="tree-node">
+                        {{ node.value }}
+                    </div>
+
+                    {% if node.left or node.right %}
+
+                        <ul class="tree-children">
+
+                            {% if node.left %}
+                                {{ draw_tree(node.left) }}
+                            {% else %}
+                                <li class="tree-empty"></li>
+                            {% endif %}
+
+                            {% if node.right %}
+                                {{ draw_tree(node.right) }}
+                            {% else %}
+                                <li class="tree-empty"></li>
+                            {% endif %}
+
+                        </ul>
+
+                    {% endif %}
+
+                </li>
+            {% endif %}
+        {% endmacro %}
+
+
+        <div class="tree-display" id="treeDisplay">
+
+            <svg class="tree-arrows" id="treeArrows">
+
+                <defs>
+                    <marker
+                        id="greenArrow"
+                        markerWidth="10"
+                        markerHeight="10"
+                        refX="8"
+                        refY="5"
+                        orient="auto"
+                        markerUnits="userSpaceOnUse">
+
+                        <path
+                            d="M 0 0 L 10 5 L 0 10 Z"
+                            fill="#198754">
+                        </path>
+
+                    </marker>
+                </defs>
+
+            </svg>
+
+            {% if root %}
+
+                <ul class="tree-root">
+                    {{ draw_tree(root) }}
+                </ul>
+
+            {% else %}
+
+                <p class="empty-message">
+                    Your binary tree is currently empty.
+                    Create a root node to get started.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- SUCCESS OR ERROR MESSAGE -->
+    {% if message %}
+        <div class="binary-message">
+            {{ message }}
+        </div>
+    {% endif %}
+
+    {% if search_result %}
+        <div class="binary-result">
+            {{ search_result }}
+        </div>
+    {% endif %}
+
+    {% if traversal_result %}
+        <div class="binary-result">
+            <h3>Traversal Result</h3>
+            <p>{{ traversal_result }}</p>
+        </div>
+    {% endif %}
+
+
+    <!-- CREATE ROOT -->
+    <div class="binary-panel">
+
+        <h2>Create Root Node</h2>
+
+        <form method="POST" class="binary-form">
+
+            <input
+                type="text"
+                name="value"
+                placeholder="Enter root value"
+                required
+            >
+
+            <button
+                type="submit"
+                name="action"
+                value="set_root">
+                Create Root
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- INSERT LEFT CHILD -->
+    <div class="binary-panel">
+
+        <h2>Insert Left Child</h2>
+
+        <form method="POST" class="binary-form">
+
+            <input
+                type="text"
+                name="parent_value"
+                placeholder="Parent node value"
+                required
+            >
+
+            <input
+                type="text"
+                name="value"
+                placeholder="New left child value"
+                required
+            >
+
+            <button
+                type="submit"
+                name="action"
+                value="insert_left">
+                Insert Left
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- INSERT RIGHT CHILD -->
+    <div class="binary-panel">
+
+        <h2>Insert Right Child</h2>
+
+        <form method="POST" class="binary-form">
+
+            <input
+                type="text"
+                name="parent_value"
+                placeholder="Parent node value"
+                required
+            >
+
+            <input
+                type="text"
+                name="value"
+                placeholder="New right child value"
+                required
+            >
+
+            <button
+                type="submit"
+                name="action"
+                value="insert_right">
+                Insert Right
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- SEARCH NODE -->
+    <div class="binary-panel">
+
+        <h2>Search Node</h2>
+
+        <form method="POST" class="binary-form">
+
+            <input
+                type="text"
+                name="value"
+                placeholder="Enter value to search"
+                required
+            >
+
+            <button
+                type="submit"
+                name="action"
+                value="search">
+                Search
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- DELETE NODE -->
+    <div class="binary-panel">
+
+        <h2>Delete Node</h2>
+
+        <form method="POST" class="binary-form">
+
+            <input
+                type="text"
+                name="value"
+                placeholder="Enter value to delete"
+                required
+            >
+
+            <button
+                type="submit"
+                name="action"
+                value="delete">
+                Delete Node
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- TREE TRAVERSALS -->
+    <div class="binary-panel">
+
+        <h2>Tree Traversals</h2>
+
+        <p>
+            Choose a traversal method to display the order
+            in which the nodes are visited.
+        </p>
+
+        <div class="traversal-buttons">
+
+            <form method="POST">
+                <button
+                    type="submit"
+                    name="action"
+                    value="preorder">
+                    Preorder
+                </button>
+            </form>
+
+            <form method="POST">
+                <button
+                    type="submit"
+                    name="action"
+                    value="inorder">
+                    Inorder
+                </button>
+            </form>
+
+            <form method="POST">
+                <button
+                    type="submit"
+                    name="action"
+                    value="postorder">
+                    Postorder
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- BACK TO WORKS -->
+    <div class="binary-back">
+
+        <a href="{{ url_for('works') }}">
+            Back to Works
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================
+     AUTOMATIC SVG ARROW POSITIONING
+===================================== -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const treeDisplay = document.getElementById("treeDisplay");
+    const svg = document.getElementById("treeArrows");
+
+    if (!treeDisplay || !svg) return;
+
+    function drawArrows() {
+
+        const displayRect = treeDisplay.getBoundingClientRect();
+
+        const width = treeDisplay.scrollWidth;
+        const height = treeDisplay.scrollHeight;
+
+        svg.setAttribute("width", width);
+        svg.setAttribute("height", height);
+        svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+
+        // Remove previous arrows
+        svg.querySelectorAll(".tree-arrow-line").forEach(
+            arrow => arrow.remove()
+        );
+
+        // Get all actual parent nodes
+        const parents = treeDisplay.querySelectorAll(
+            ".tree-node-item"
+        );
+
+        parents.forEach(function (parent) {
+
+            const parentNode = parent.querySelector(
+                ":scope > .tree-node"
+            );
+
+            const children = parent.querySelector(
+                ":scope > .tree-children"
+            );
+
+            if (!parentNode || !children) return;
+
+            const parentRect = parentNode.getBoundingClientRect();
+
+            const parentX =
+                parentRect.left - displayRect.left +
+                treeDisplay.scrollLeft +
+                parentRect.width / 2;
+
+            const parentY =
+                parentRect.bottom - displayRect.top +
+                treeDisplay.scrollTop + 5;
+
+            // Get only direct children
+            const childItems = children.querySelectorAll(
+                ":scope > .tree-node-item"
+            );
+
+            childItems.forEach(function (child) {
+
+                const childNode = child.querySelector(
+                    ":scope > .tree-node"
+                );
+
+                if (!childNode) return;
+
+                const childRect = childNode.getBoundingClientRect();
+
+                const childX =
+                    childRect.left - displayRect.left +
+                    treeDisplay.scrollLeft +
+                    childRect.width / 2;
+
+                const childY =
+                    childRect.top - displayRect.top +
+                    treeDisplay.scrollTop - 10;
+
+                // Create SVG line
+                const line = document.createElementNS(
+                    "http://www.w3.org/2000/svg",
+                    "line"
+                );
+
+                line.setAttribute("x1", parentX);
+                line.setAttribute("y1", parentY);
+                line.setAttribute("x2", childX);
+                line.setAttribute("y2", childY);
+
+                line.setAttribute("stroke", "#198754");
+                line.setAttribute("stroke-width", "2.5");
+                line.setAttribute("marker-end", "url(#greenArrow)");
+
+                line.classList.add("tree-arrow-line");
+
+                svg.appendChild(line);
+
+            });
+
+        });
+    }
+
+    // Draw arrows after the page loads
+    requestAnimationFrame(drawArrows);
+
+    // Redraw arrows when the browser is resized
+    window.addEventListener("resize", function () {
+        requestAnimationFrame(drawArrows);
+    });
+
+    // Redraw if tree content changes
+    const observer = new MutationObserver(function () {
+        requestAnimationFrame(drawArrows);
+    });
+
+    observer.observe(treeDisplay, {
+        childList: true,
+        subtree: true
+    });
+
+});
+</script>
+
+{% endblock %}

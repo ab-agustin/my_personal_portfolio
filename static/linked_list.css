@@ -1,0 +1,131 @@
+
+/* =========================
+   LINKED LIST PAGE
+========================= */
+
+.linked-list-page {
+    width: calc(100% - 40px);
+    max-width: 1250px;
+    margin: 35px auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.linked-list-panel {
+    min-width: 0;
+    padding: 28px;
+    color: #183653;
+    background: #ffffff;
+    border: 2px solid #d3eaf8;
+    border-radius: 24px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+}
+
+.linked-list-panel h1,
+.linked-list-panel h2 {
+    margin-top: 0;
+    color: #178a42;
+}
+
+.linked-list-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.linked-list-form label {
+    color: #23415e;
+}
+
+.linked-list-form input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 15px;
+    border: 2px solid #b9d8ee;
+    border-radius: 12px;
+    background: #fafdff;
+    color: #183653;
+    font: inherit;
+}
+
+.linked-list-form button {
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: #178a42;
+    color: #ffffff;
+}
+
+.linked-list-form button:hover {
+    background: #106c32;
+}
+
+.linked-list-message {
+    margin-bottom: 0;
+    padding: 12px;
+    border: 1px solid #c8e5f5;
+    border-radius: 12px;
+    background: #eaf6ff;
+    color: #183653;
+    overflow-wrap: anywhere;
+}
+
+.linked-list-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 20px 0;
+}
+
+.list-node {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 65px;
+    min-height: 55px;
+    padding: 10px;
+    border: 2px solid #48b94d;
+    border-radius: 12px;
+    background: #eaf6ff;
+    color: #183653;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.list-head,
+.list-null {
+    color: #178a42;
+    font-size: 13px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.list-arrow {
+    color: #32a85a;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.linked-list-count {
+    margin-bottom: 0;
+    text-align: center;
+    color: #23415e;
+}
+
+/* Responsive design */
+@media (max-width: 800px) {
+    .linked-list-page {
+        grid-template-columns: 1fr;
+        width: calc(100% - 24px);
+        margin: 20px auto;
+        gap: 16px;
+    }
+
+    .linked-list-panel {
+        padding: 20px;
+    }
+}
