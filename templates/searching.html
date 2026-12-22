@@ -1,0 +1,103 @@
+
+{% extends "base.html" %}
+
+{% block title %}Searching Menu{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='works.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='sorting.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="works-page">
+
+    <div class="works-tablet">
+
+        <div class="works-screen">
+
+            <!-- Tablet Status Bar -->
+            <div class="tablet-status">
+                <span>SEARCHING LAB</span>
+
+                <div class="status-icons">
+                    <span class="wifi-icon">⌁</span>
+                    <div class="battery">
+                        <div class="battery-level"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tablet Screen Content -->
+            <div class="works-screen-content">
+
+                <div class="works-header">
+                    <span class="works-label">FIND YOUR TARGET!</span>
+                    <h1>SEARCHING LAB</h1>
+                    <p>Select an algorithm to explore.</p>
+                </div>
+
+                <div class="sorting-menu-apps">
+
+                    <a href="{{ url_for('linear_search_page') }}"
+                       class="work-app sorting-menu-card">
+                        <div class="sorting-menu-icon">⌕</div>
+                        <h3>Linear Search</h3>
+                        <p>Check elements one by one.</p>
+                    </a>
+
+                    <a href="{{ url_for('binary_search_page') }}"
+                       class="work-app sorting-menu-card">
+                        <div class="sorting-menu-icon">÷</div>
+                        <h3>Binary Search</h3>
+                        <p>Divide the array into halves.</p>
+                    </a>
+
+                    <a href="{{ url_for('ternary_search_page') }}"
+                       class="work-app sorting-menu-card">
+                        <div class="sorting-menu-icon">⅓</div>
+                        <h3>Ternary Search</h3>
+                        <p>Divide the array into three parts.</p>
+                    </a>
+
+                    <a href="{{ url_for('exponential_search_page') }}"
+                       class="work-app sorting-menu-card">
+                        <div class="sorting-menu-icon">⚡</div>
+                        <h3>Exponential Search</h3>
+                        <p>Expand the search range.</p>
+                    </a>
+
+                    <a href="{{ url_for('interpolation_search_page') }}"
+                       class="work-app sorting-menu-card">
+                        <div class="sorting-menu-icon">∿</div>
+                        <h3>Interpolation Search</h3>
+                        <p>Estimate the target position.</p>
+                    </a>
+
+                    <a href="{{ url_for('jump_search_page') }}"
+                       class="work-app sorting-menu-card">
+                        <div class="sorting-menu-icon">↠</div>
+                        <h3>Jump Search</h3>
+                        <p>Skip through array blocks.</p>
+                    </a>
+
+                </div>
+
+                <div class="works-footer">
+                    <a href="{{ url_for('works') }}">← BACK TO MY WORKS</a>
+                    <span class="footer-stars">✦ ✧ ✦</span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Physical Tablet Home Button -->
+        <a href="{{ url_for('index') }}"
+           class="tablet-home-button"
+           title="Back to Home"
+           aria-label="Back to Home">
+            <span></span>
+        </a>
+
+    </div>
+</div>
+{% endblock %}

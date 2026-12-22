@@ -34,3 +34,28 @@
         gap: 8px;
     }
 }
+
+/* =========================================
+   STACKS - DARK MODE
+========================================= */
+
+html[data-theme="dark"] .stack-element {
+    background: #252c3a;
+    color: #ffffff;
+    border-color: #48b94d;
+}
+
+html[data-theme="dark"] .stack-actions {
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .stack-actions label {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .stack-actions input,
+html[data-theme="dark"] .stack-actions select {
+    background: #252c3a;
+    color: #ffffff;
+    border-color: #505b6d;
+}

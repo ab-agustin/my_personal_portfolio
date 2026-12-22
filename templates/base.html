@@ -10,8 +10,15 @@
 
     <!-- Apply saved theme before loading the page -->
     <script>
-        const savedTheme = localStorage.getItem("portfolio-theme") || "light";
-        document.documentElement.setAttribute("data-theme", savedTheme);
+        (function () {
+            const savedTheme =
+                localStorage.getItem("portfolio-theme") || "light";
+
+            document.documentElement.setAttribute(
+                "data-theme",
+                savedTheme
+            );
+        })();
     </script>
 
     <!-- Shared CSS -->
@@ -23,6 +30,7 @@
 </head>
 
 <body>
+
     <nav class="navbar">
 
         <a href="{{ url_for('index') }}" class="nav-logo">
@@ -68,7 +76,10 @@
             const newTheme =
                 currentTheme === "dark" ? "light" : "dark";
 
-            document.documentElement.setAttribute("data-theme", newTheme);
+            document.documentElement.setAttribute(
+                "data-theme",
+                newTheme
+            );
 
             localStorage.setItem("portfolio-theme", newTheme);
 
@@ -78,5 +89,9 @@
         updateThemeButton();
     </script>
 
+    <!-- Page-specific JavaScript -->
+    {% block extra_js %}{% endblock %}
+
 </body>
 </html>
+

@@ -1290,3 +1290,137 @@
         alien-celebrate-frames 650ms steps(1, end) infinite,
         alien-celebrate 650ms ease-out 1;
 }
+
+/* =========================================
+   SORTING - DARK MODE
+========================================= */
+
+/* Sorting menu */
+html[data-theme="dark"] .sorting-menu-page {
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .sorting-menu-header h1,
+html[data-theme="dark"] .sorting-menu-header span {
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .sorting-menu-header > p {
+    color: #7ee49a;
+}
+
+html[data-theme="dark"] .sorting-menu-card {
+    background: #171b25;
+    border-color: #3b4658;
+    box-shadow: 0 5px 0 #10141c;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .sorting-menu-card p {
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .sorting-menu-icon {
+    background: #263b30;
+    color: #7ee49a;
+}
+
+/* Sorting activity page */
+html[data-theme="dark"] .sorting-page {
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .sorting-page-header h1,
+html[data-theme="dark"] .sorting-page-header p {
+    color: #ffffff;
+}
+
+/* Main workspace and panels */
+html[data-theme="dark"] .sorting-workspace,
+html[data-theme="dark"] .sorting-controls-panel,
+html[data-theme="dark"] .sorting-code-panel {
+    background: #171b25;
+    border-color: #3b4658;
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .sorting-controls-panel h2,
+html[data-theme="dark"] .sorting-code-header h2 {
+    color: #7ee49a;
+}
+
+/* Messages and information */
+html[data-theme="dark"] .sorting-info,
+html[data-theme="dark"] .sorting-message,
+html[data-theme="dark"] .sorting-controls label,
+html[data-theme="dark"] .sorting-speed label,
+html[data-theme="dark"] .sorting-legend {
+    color: #e2e8f0;
+}
+
+/* Inputs and dropdowns */
+html[data-theme="dark"] .sorting-controls input,
+html[data-theme="dark"] .sorting-controls select,
+html[data-theme="dark"] .sorting-speed select,
+html[data-theme="dark"] .custom-array-row input {
+    background: #252c3a;
+    color: #ffffff;
+    border-color: #505b6d;
+}
+
+html[data-theme="dark"] .sorting-controls input::placeholder,
+html[data-theme="dark"] .custom-array-row input::placeholder {
+    color: #b8c1ce;
+}
+
+/* Code display */
+html[data-theme="dark"] .sorting-code {
+    background: #252c3a;
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .sorting-code-caption {
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .code-line.active-code-line {
+    background: #f2b544;
+    color: #183653;
+}
+
+/* Number badges: preserve their individual algorithm colors */
+html[data-theme="dark"] .character-number {
+    background: #252c3a;
+    color: #ffffff;
+    border-color: #64748b;
+}
+
+/* Preserve the colored sorting states */
+html[data-theme="dark"] .character-comparing .character-number {
+    background: #fff0c7;
+    color: #183653;
+    border-color: #f2b544;
+}
+
+html[data-theme="dark"] .character-sorted .character-number {
+    background: #e2f8e7;
+    color: #183653;
+    border-color: #62c779;
+}
+
+html[data-theme="dark"] .character-key .character-number {
+    background: #ffe1e8;
+    color: #183653;
+    border-color: #d81b60;
+}
+
+/* Keep sorting bar values readable */
+html[data-theme="dark"] .bar-value {
+    color: #ffffff;
+}
+
+/* Keep back button text visible */
+html[data-theme="dark"] .sorting-back,
+html[data-theme="dark"] .sorting-back-button {
+    color: #ffffff;
+}

@@ -509,3 +509,42 @@ html[data-theme="dark"] .contacts-tablet .tablet-home-button {
     border-color: #52647d !important;
     color: #f1f5f9 !important;
 }
+/* =========================================
+   AREA OF CIRCLE & TRIANGLE - DARK MODE
+========================================= */
+
+html[data-theme="dark"] .activity-page {
+    background: #171b25;
+    color: #f1f5f9;
+    border-color: #3b4658;
+}
+
+html[data-theme="dark"] .activity-page h1 {
+    color: #7ee49a;
+}
+
+html[data-theme="dark"] .activity-page p,
+html[data-theme="dark"] .activity-page label {
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .activity-page input {
+    background: #252c3a;
+    color: #ffffff;
+    border-color: #505b6d;
+}
+
+html[data-theme="dark"] .activity-page input::placeholder {
+    color: #b8c1ce;
+}
+
+html[data-theme="dark"] .activity-page .result-box {
+    background: #252c3a;
+    color: #ffffff;
+    border-color: #48b94d;
+}
+
+html[data-theme="dark"] .activity-page .result-box p,
+html[data-theme="dark"] .activity-page .result-box strong {
+    color: #ffffff;
+}

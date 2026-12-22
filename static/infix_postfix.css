@@ -73,3 +73,58 @@
         padding: 18px;
     }
 }
+
+/* =========================================
+   INFIX TO POSTFIX - DARK MODE
+========================================= */
+
+html[data-theme="dark"] .infix-heading {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .infix-heading h1,
+html[data-theme="dark"] .infix-heading p {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .infix-label {
+    color: #7ee49a;
+}
+
+html[data-theme="dark"] .infix-card,
+html[data-theme="dark"] .infix-example {
+    background: #171b25;
+    border-color: #3b4658;
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .infix-description {
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .infix-result {
+    background: #202a36;
+    border-left-color: #32a85a;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .infix-result span {
+    color: #7ee49a;
+}
+
+html[data-theme="dark"] .infix-result h3 {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .infix-page input,
+html[data-theme="dark"] .infix-page textarea,
+html[data-theme="dark"] .infix-page select {
+    background: #252c3a;
+    color: #ffffff;
+    border-color: #505b6d;
+}
+
+html[data-theme="dark"] .infix-error {
+    background: #49252b;
+    color: #ffb4b4;
+}

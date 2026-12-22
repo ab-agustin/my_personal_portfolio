@@ -25,6 +25,7 @@
 }
 
 /* Tablet screen and Toy Story background */
+
 .works-screen {
     flex: 1 1 0;
     min-width: 0;
@@ -39,13 +40,13 @@
             rgba(17, 48, 88, 0.45)
         ),
         url("/static/images/toystory_background.png");
-
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
 }
 
 /* Top status bar */
+
 .tablet-status {
     min-height: 35px;
     padding: 0 17px;
@@ -53,7 +54,7 @@
     align-items: center;
     justify-content: space-between;
     color: #183653;
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.96);
     border-bottom: 2px solid #48b94d;
     font-size: 10px;
     font-weight: bold;
@@ -72,6 +73,7 @@
 }
 
 /* Battery */
+
 .battery {
     width: 23px;
     height: 12px;
@@ -101,6 +103,7 @@
 }
 
 /* Content inside tablet */
+
 .works-screen-content {
     padding: 22px;
 }
@@ -108,8 +111,8 @@
 .works-header {
     margin-bottom: 22px;
     text-align: left;
-    color: white;
-    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+    color: #ffffff;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.65);
 }
 
 .works-label {
@@ -126,7 +129,7 @@
 
 .works-header h1 {
     margin: 0 0 7px;
-    color: white;
+    color: #ffffff;
     font-size: clamp(28px, 4vw, 43px);
     font-weight: 900;
     letter-spacing: 2px;
@@ -134,7 +137,7 @@
 
 .works-header p {
     margin: 0;
-    color: white;
+    color: #ffffff;
     font-size: 13px;
     line-height: 1.5;
 }
@@ -170,7 +173,6 @@
     box-shadow: 0 8px 18px rgba(23, 138, 66, 0.3);
 }
 
-/* Larger image area */
 .app-picture {
     width: 100%;
     height: 150px;
@@ -211,17 +213,27 @@
 }
 
 /* Bottom screen text */
+
 .works-footer {
     margin-top: 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    color: white;
+    color: #ffffff;
     font-size: 9px;
     font-weight: bold;
     letter-spacing: 1px;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+.works-footer a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.works-footer a:hover {
+    color: #8ef19a;
 }
 
 .footer-stars {
@@ -231,7 +243,7 @@
 }
 
 /* =========================
-   WORKS PAGE RESPONSIVE DESIGN
+   RESPONSIVE DESIGN
 ========================= */
 
 @media (max-width: 1000px) {
@@ -252,7 +264,6 @@
     }
 }
 
-/* Phones */
 @media (max-width: 600px) {
     .works-page {
         margin: 15px auto;
@@ -299,7 +310,6 @@
         font-size: 12px;
     }
 
-    /* Two columns on small phones */
     .works-apps {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 9px;
@@ -343,53 +353,73 @@
         font-size: 12px;
     }
 }
+
 /* =========================
-   WORKS DARK MODE
+   DARK MODE
 ========================= */
 
 /* Tablet frame */
+
 html[data-theme="dark"] .works-tablet {
-    background: #202a3d;
+    background: #171b25;
 }
 
-/* Tablet screen - retain Toy Story background */
+/* Tablet screen */
+
 html[data-theme="dark"] .works-screen {
     background-color: #151b2b;
     background-image:
         linear-gradient(
             180deg,
-            rgba(10, 18, 35, 0.35),
+            rgba(10, 18, 35, 0.45),
             rgba(10, 18, 35, 0.75)
         ),
         url("/static/images/toystory_background.png");
 }
 
 /* Status bar */
+
 html[data-theme="dark"] .tablet-status {
-    color: #f1f5f9;
-    background: rgba(32, 42, 61, 0.96);
+    color: #ffffff;
+    background: #171b25;
 }
 
 /* App cards */
+
 html[data-theme="dark"] .work-app {
-    color: #f1f5f9;
-    background: #26344a;
+    color: #ffffff;
+    background: #171b25;
+    border-color: #48b94d;
 }
 
-/* App titles */
 html[data-theme="dark"] .work-app h3 {
     color: #7ee49a;
 }
 
-/* Placeholder icons */
 html[data-theme="dark"] .picture-placeholder {
     color: #7ee49a;
 }
 
-/* Keep header and footer readable */
+/* Header and footer */
+
 html[data-theme="dark"] .works-header,
 html[data-theme="dark"] .works-header h1,
 html[data-theme="dark"] .works-header p,
-html[data-theme="dark"] .works-footer {
+html[data-theme="dark"] .works-footer,
+html[data-theme="dark"] .works-footer a {
     color: #ffffff;
+}
+
+/* Outside background */
+
+body:has(.works-page) {
+    background: #eaf6ff;
+}
+
+html[data-theme="dark"] body:has(.works-page) {
+    background: #26344a;
+}
+
+body:has(.works-page) .main-content {
+    background: transparent;
 }

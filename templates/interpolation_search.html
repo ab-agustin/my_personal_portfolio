@@ -1,0 +1,146 @@
+
+{% extends "base.html" %}
+
+{% block title %}Interpolation Search{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='works.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='searching.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="works-page">
+    <div class="works-tablet">
+        <div class="works-screen">
+
+            <div class="tablet-status">
+                <span>SEARCHING LAB / INTERPOLATION SEARCH</span>
+                <div class="status-icons">
+                    <span class="wifi-icon">⌁</span>
+                    <div class="battery">
+                        <div class="battery-level"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="works-screen-content">
+
+                <div class="works-header">
+                    <span class="works-label">SEARCH ALGORITHM 05</span>
+                    <h1>INTERPOLATION SEARCH</h1>
+                    <p>
+                        Estimate the target's position using the values
+                        at the lower and upper boundaries of a sorted array.
+                    </p>
+                </div>
+
+                <div class="search-panel">
+                    <div class="search-form">
+
+                        <div class="search-input-group">
+                            <label for="arrayInput">ARRAY ELEMENTS</label>
+                            <input
+                                type="text"
+                                id="arrayInput"
+                                value="3, 5, 8, 12, 15, 20, 25, 30, 35"
+                                placeholder="Example: 3, 5, 8, 12, 15"
+                            >
+                        </div>
+
+                        <div class="search-input-group">
+                            <label for="targetInput">TARGET VALUE</label>
+                            <input
+                                type="number"
+                                id="targetInput"
+                                value="30"
+                                placeholder="Enter target"
+                            >
+                            <small>&nbsp;</small>
+                        </div>
+
+                        <button id="startButton" class="search-button">
+                            START SEARCH
+                        </button>
+
+                    </div>
+
+                    <p id="searchMessage" class="search-message">
+                        Enter a sorted array and target value to begin.
+                    </p>
+                </div>
+
+                <div class="search-visualization">
+
+                    <div class="search-array" id="searchArray"></div>
+
+                    <div class="search-legend">
+                        <span><i class="checking"></i> Checking</span>
+                        <span><i class="found"></i> Found</span>
+                        <span><i class="skipped"></i> Checked / Eliminated</span>
+                    </div>
+
+                    <div class="search-controls">
+                        <button id="nextButton" class="search-button" disabled>
+                            NEXT STEP
+                        </button>
+
+                        <button id="autoButton" class="search-button" disabled>
+                            AUTO PLAY
+                        </button>
+
+                        <button id="resetButton" class="search-button">
+                            RESET
+                        </button>
+                    </div>
+
+                    <div class="step-information">
+                        <span id="stepCounter">Comparisons: 0</span>
+                        <span id="rangeDisplay">Search Range: None</span>
+                    </div>
+
+                </div>
+
+                <div class="algorithm-info">
+                    <h2>HOW IT WORKS</h2>
+
+                    <ol>
+                        <li>Set the lower and upper boundaries of the array.</li>
+                        <li>Estimate the target's position using the interpolation formula.</li>
+                        <li>Compare the estimated position with the target.</li>
+                        <li>Adjust the search boundaries based on the comparison.</li>
+                        <li>Repeat until the target is found or the search range is empty.</li>
+                    </ol>
+
+                    <div class="complexity-info">
+                        <div>
+                            <strong>TIME COMPLEXITY</strong>
+                            <span>Average: O(log log n)</span>
+                            <span>Worst: O(n)</span>
+                        </div>
+
+                        <div>
+                            <strong>SPACE COMPLEXITY</strong>
+                            <span>O(1)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="works-footer">
+                    <a href="{{ url_for('searching') }}">← BACK TO SEARCHING</a>
+                    <span class="footer-stars">✦ ✧ ✦</span>
+                </div>
+
+            </div>
+        </div>
+
+        <a href="{{ url_for('index') }}" class="tablet-home-button">
+            <span></span>
+        </a>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/interpolation_search.js') }}"></script>
+{% endblock %}

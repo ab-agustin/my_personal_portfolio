@@ -1,0 +1,195 @@
+
+{% extends "base.html" %}
+
+{% block title %}Binary Search{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='works.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='searching.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="works-page">
+    <div class="works-tablet">
+        <div class="works-screen">
+
+            <div class="tablet-status">
+                <span>SEARCHING LAB / BINARY SEARCH</span>
+                <div class="status-icons">
+                    <span class="wifi-icon">⌁</span>
+                    <div class="battery">
+                        <div class="battery-level"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="works-screen-content">
+
+                <div class="works-header">
+                    <span class="works-label">SEARCH ALGORITHM 02</span>
+                    <h1>BINARY SEARCH</h1>
+                    <p>Find a target by repeatedly dividing a sorted array in half.</p>
+                </div>
+
+                <!-- INPUT PANEL -->
+                <div class="search-panel">
+
+                    <div class="search-form">
+
+                        <div class="search-input-group">
+                            <label for="arrayInput">Sorted array</label>
+                            <input
+                                type="text"
+                                id="arrayInput"
+                                placeholder="Example: 3, 5, 8, 12, 15, 20, 25"
+                                value="3, 5, 8, 12, 15, 20, 25"
+                            >
+                            <small>Enter numbers in ascending order, separated by commas.</small>
+                        </div>
+
+                        <div class="search-input-group">
+                            <label for="targetInput">Target value</label>
+                            <input
+                                type="number"
+                                id="targetInput"
+                                placeholder="Enter target"
+                                value="20"
+                            >
+                            <small>&nbsp;</small>
+                        </div>
+
+                        <button type="button" id="startButton"
+                                class="search-button">
+                            START SEARCH
+                        </button>
+
+                    </div>
+
+                    <div id="searchMessage" class="search-message">
+                        Enter your sorted array and target, then click Start Search.
+                    </div>
+
+                </div>
+
+                <!-- VISUALIZATION -->
+                <div class="search-visualization">
+
+                    <h2>Search Visualization</h2>
+
+                    <div id="searchArray" class="search-array">
+                        <p class="empty-array">
+                            Your array visualization will appear here.
+                        </p>
+                    </div>
+
+                    <div class="search-legend">
+                        <span>
+                            <i class="legend-box checking"></i>
+                            Checking Middle
+                        </span>
+
+                        <span>
+                            <i class="legend-box found"></i>
+                            Found
+                        </span>
+
+                        <span>
+                            <i class="legend-box skipped"></i>
+                            Eliminated
+                        </span>
+                    </div>
+
+                    <!-- ANIMATION CONTROLS -->
+                    <div class="search-controls">
+
+                        <button type="button" id="nextButton" disabled>
+                            NEXT STEP
+                        </button>
+
+                        <button type="button" id="autoButton" disabled>
+                            AUTO PLAY
+                        </button>
+
+                        <button type="button" id="resetButton">
+                            RESET
+                        </button>
+
+                    </div>
+
+                    <div class="step-information">
+                        <span>Number of Comparisons:</span>
+                        <strong id="stepCounter">0</strong>
+                    </div>
+
+                    <div class="step-information">
+                        <span>Current Search Range:</span>
+                        <strong id="rangeDisplay">Not started</strong>
+                    </div>
+
+                </div>
+
+                <!-- ALGORITHM INFORMATION -->
+                <div class="algorithm-info">
+
+                    <h2>How Binary Search Works</h2>
+
+                    <ol>
+                        <li>Define the search space using the lowest and highest indexes.</li>
+                        <li>Find the middle element of the search space.</li>
+                        <li>Compare the middle element with the target value.</li>
+                        <li>If they match, return the index of the middle element.</li>
+                        <li>If the target is greater, search the right half.</li>
+                        <li>If the target is smaller, search the left half.</li>
+                        <li>Repeat until the target is found or the search space becomes empty.</li>
+                    </ol>
+
+                    <div class="complexity-info">
+
+                        <div>
+                            <span>Best Case</span>
+                            <strong>O(1)</strong>
+                        </div>
+
+                        <div>
+                            <span>Average Case</span>
+                            <strong>O(log₂ n)</strong>
+                        </div>
+
+                        <div>
+                            <span>Worst Case</span>
+                            <strong>O(log₂ n)</strong>
+                        </div>
+
+                        <div>
+                            <span>Space Complexity</span>
+                            <strong>O(1)</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="works-footer">
+                    <a href="{{ url_for('searching') }}">
+                        ← BACK TO SEARCHING
+                    </a>
+                    <span class="footer-stars">✦ ✧ ✦</span>
+                </div>
+
+            </div>
+        </div>
+
+        <a href="{{ url_for('index') }}"
+           class="tablet-home-button"
+           title="Back to Home"
+           aria-label="Back to Home">
+            <span></span>
+        </a>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/binary_search.js') }}"></script>
+{% endblock %}

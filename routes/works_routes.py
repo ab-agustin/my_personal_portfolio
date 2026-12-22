@@ -1,4 +1,4 @@
-
+from unittest import result
 
 from flask import render_template, request, session
 
@@ -8,6 +8,7 @@ from projects.linked_list import LinkedList
 from projects.queue import Queue
 from projects.dequeue import DeQueue
 from projects.binary_tree import BinaryTree, Node
+from projects.searching import linear_search, binary_search, ternary_search, exponential_search, interpolation_search, jump_search
 
 
 # =====================================================
@@ -627,3 +628,58 @@ def register_works_routes(app):
     @app.route("/works/searching")
     def searching():
         return render_template("searching.html")
+
+    # =================================================
+    # INDIVIDUAL SEARCHING ALGORITHMS
+    # =================================================
+
+    @app.route("/works/searching/linear", methods=["GET", "POST"])
+    def linear_search_page():
+        result = None
+        error = None
+        array = []
+        target = None
+
+        if request.method == "POST":
+            try:
+                raw_array = request.form.get("array", "").strip()
+                raw_target = request.form.get("target", "").strip()
+
+                if not raw_array or not raw_target:
+                    raise ValueError("Please enter both the array and target.")
+
+                array = [int(x.strip()) for x in raw_array.split(",")]
+                target = int(raw_target)
+
+                result = linear_search(array, target)
+
+            except ValueError as e:
+                error = str(e)
+
+        return render_template(
+            "linear_search.html",
+            result=result,
+            error=error,
+            array=array,
+            target=target
+        )
+
+    @app.route("/works/searching/binary")
+    def binary_search_page():
+        return render_template("binary_search.html")
+
+    @app.route("/works/searching/ternary")
+    def ternary_search_page():
+        return render_template("ternary_search.html")
+
+    @app.route("/works/searching/exponential")
+    def exponential_search_page():
+        return render_template("exponential_search.html")
+
+    @app.route("/works/searching/interpolation")
+    def interpolation_search_page():
+        return render_template("interpolation_search.html")
+
+    @app.route("/works/searching/jump")
+    def jump_search_page():
+        return render_template("jump_search.html")

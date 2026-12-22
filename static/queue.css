@@ -161,3 +161,60 @@
         flex: 1 1 100%;
     }
 }
+
+/* =========================================
+   QUEUE - DARK MODE
+========================================= */
+
+html[data-theme="dark"] .queue-container {
+    background: #171b25;
+    color: #f1f5f9;
+    border-color: #48b94d;
+}
+
+html[data-theme="dark"] .queue-container h1,
+html[data-theme="dark"] .queue-container h2 {
+    color: #7ee49a;
+}
+
+html[data-theme="dark"] .queue-subtitle {
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .queue-message {
+    background: #252c3a;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .queue-form label {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .queue-form input {
+    background: #252c3a;
+    color: #ffffff;
+    border-color: #505b6d;
+}
+
+html[data-theme="dark"] .queue-form input::placeholder {
+    color: #b8c1ce;
+}
+
+html[data-theme="dark"] .queue-direction {
+    color: #7ee49a;
+}
+
+html[data-theme="dark"] .queue-elements {
+    background: #252c3a;
+}
+
+html[data-theme="dark"] .queue-item {
+    background: #30394a;
+    color: #ffffff;
+    border-color: #48b94d;
+}
+
+html[data-theme="dark"] .queue-empty {
+    background: #252c3a;
+    color: #cbd5e1;
+}

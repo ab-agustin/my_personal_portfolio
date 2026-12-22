@@ -129,3 +129,54 @@
         padding: 20px;
     }
 }
+
+/* =========================================
+   LINKED LIST - DARK MODE
+========================================= */
+
+html[data-theme="dark"] .linked-list-panel {
+    background: #171b25;
+    color: #f1f5f9;
+    border-color: #3b4658;
+}
+
+html[data-theme="dark"] .linked-list-panel h1,
+html[data-theme="dark"] .linked-list-panel h2 {
+    color: #7ee49a;
+}
+
+html[data-theme="dark"] .linked-list-form label {
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .linked-list-form input {
+    background: #252c3a;
+    color: #ffffff;
+    border-color: #505b6d;
+}
+
+html[data-theme="dark"] .linked-list-form input::placeholder {
+    color: #b8c1ce;
+}
+
+html[data-theme="dark"] .linked-list-message {
+    background: #252c3a;
+    color: #ffffff;
+    border-color: #505b6d;
+}
+
+html[data-theme="dark"] .list-node {
+    background: #252c3a;
+    color: #ffffff;
+    border-color: #48b94d;
+}
+
+html[data-theme="dark"] .list-head,
+html[data-theme="dark"] .list-null,
+html[data-theme="dark"] .list-arrow {
+    color: #7ee49a;
+}
+
+html[data-theme="dark"] .linked-list-count {
+    color: #e2e8f0;
+}
