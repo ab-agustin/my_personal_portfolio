@@ -53,6 +53,7 @@
 
                     <div class="sorting-button-group">
                         <label for="array-size">Array size:</label>
+
                         <input type="number" id="array-size"
                                min="2" max="20" value="6">
 
@@ -64,11 +65,13 @@
 
                     <div class="custom-array-row">
                         <label for="custom-array">Custom array:</label>
+
                         <input
                             type="text"
                             id="custom-array"
                             placeholder="e.g. 8, 3, 5, 1, 9, 2"
                         >
+
                         <button type="button" id="custom-btn">Go</button>
                     </div>
 
@@ -86,18 +89,26 @@
 
                 <div class="sorting-speed">
                     <label for="speed-select">Speed:</label>
+
                     <select id="speed-select">
                         <option value="1000">Slow</option>
                         <option value="500" selected>Moderate</option>
                         <option value="150">Fast</option>
                     </select>
-                </div>        
+                </div>
+
+            </div>
+            <!-- END LEFT: CONTROLS -->
+
+            <!-- RIGHT: SOURCE CODE -->
             <div class="sorting-code-panel">
-    <div class="sorting-code-header">
-        <h2>Insertion Sort Code</h2>
-        <span>Python</span>
-    </div>
-    <pre class="sorting-code"><code><span class="code-line" data-code-line="line-loop">for i in range(1, len(array)):</span>
+
+                <div class="sorting-code-header">
+                    <h2>Insertion Sort Code</h2>
+                    <span>Python</span>
+                </div>
+
+                <pre class="sorting-code"><code><span class="code-line" data-code-line="line-loop">for i in range(1, len(array)):</span>
 <span class="code-line" data-code-line="line-key">    key = array[i]</span>
 <span class="code-line" data-code-line="line-j">    j = i - 1</span>
 <span class="code-line" data-code-line="line-while">    while j &gt;= 0 and array[j] &gt; key:</span>
@@ -106,11 +117,16 @@
 <span class="code-line" data-code-line="line-insert">    array[j + 1] = key</span>
 <span class="code-line" data-code-line="line-done"># Sorting complete!</span></code></pre>
 
-    <p class="sorting-code-caption">
-        Follow the highlighted line to see which part of the algorithm is running.
-    </p>
+                <p class="sorting-code-caption">
+                    Follow the highlighted line to see which part of the algorithm is running.
+                </p>
 
-</div>
+            </div>
+            <!-- END RIGHT: SOURCE CODE -->
+
+        </div>
+        <!-- END TWO-COLUMN SECTION -->
+
     </section>
 
     <div class="sorting-footer">
